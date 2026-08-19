@@ -1,1613 +1,2258 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>ReparaYa Fonseca</title>
+<title>ReparaYa | Todo para tu hogar, en un solo lugar</title>
 
 <style>
 
-/* =====================================================
-   REPARAYA FONSECA
-   MAQUETA ACADÉMICA
-===================================================== */
+/* =========================================================
+   VARIABLES
+========================================================= */
 
 :root{
+    --blue:#102A43;
+    --blue-tech:#1677FF;
+    --orange:#FF8A00;
+    --light:#F5F7FA;
+    --dark:#263238;
+    --white:#FFFFFF;
 
---amarillo:#FFC107;
---amarillo-claro:#FFF3BF;
+    --text-muted:#607080;
+    --border:#E4EAF0;
 
---azul:#075985;
---azul-oscuro:#062F49;
+    --shadow:0 12px 35px rgba(16,42,67,.09);
+    --shadow-hover:0 20px 45px rgba(16,42,67,.14);
 
---naranja:#F97316;
---rojo:#EF4444;
-
---verde:#16A34A;
-
---crema:#FFFDF5;
---blanco:#FFFFFF;
-
---texto:#172033;
---gris:#64748B;
---borde:#E5E7EB;
-
---sombra:0 15px 40px rgba(0,0,0,.10);
-
+    --radius:18px;
+    --transition:.28s ease;
 }
 
 *{
-
-margin:0;
-padding:0;
-box-sizing:border-box;
-
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 html{
-
-scroll-behavior:smooth;
-
+    scroll-behavior:smooth;
 }
 
 body{
+    font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--dark);
+    background:var(--white);
+    line-height:1.6;
+}
 
-font-family:
-Arial,
-Helvetica,
-sans-serif;
+body.modal-open{
+    overflow:hidden;
+}
 
-background:var(--crema);
-
-color:var(--texto);
-
-line-height:1.6;
-
+a{
+    text-decoration:none;
+    color:inherit;
 }
 
 button,
 input,
 select,
 textarea{
-
-font-family:inherit;
-
+    font-family:inherit;
 }
 
 button{
-
-cursor:pointer;
-
+    cursor:pointer;
 }
 
-a{
-
-text-decoration:none;
-
-color:inherit;
-
+img{
+    max-width:100%;
 }
 
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-header{
-
-position:sticky;
-
-top:0;
-
-z-index:100;
-
-background:white;
-
-border-bottom:3px solid var(--amarillo);
-
-}
-
-.navbar{
-
-max-width:1200px;
-
-margin:auto;
-
-height:75px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:space-between;
-
-padding:0 25px;
-
-}
-
-.logo{
-
-display:flex;
-
-align-items:center;
-
-gap:10px;
-
-font-size:23px;
-
-font-weight:900;
-
-color:var(--azul-oscuro);
-
-}
-
-.logo-icon{
-
-width:45px;
-
-height:45px;
-
-background:var(--amarillo);
-
-border-radius:14px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-font-size:25px;
-
-box-shadow:4px 4px 0 var(--naranja);
-
-}
-
-.nav-links{
-
-display:flex;
-
-gap:25px;
-
-align-items:center;
-
-}
-
-.nav-links a{
-
-font-weight:700;
-
-font-size:14px;
-
-color:#475569;
-
-}
-
-.nav-links a:hover{
-
-color:var(--naranja);
-
-}
-
-.btn{
-
-border:none;
-
-border-radius:12px;
-
-padding:12px 20px;
-
-font-weight:800;
-
-transition:.2s;
-
-}
-
-.btn:hover{
-
-transform:translateY(-2px);
-
-}
-
-.btn-yellow{
-
-background:var(--amarillo);
-
-color:#3b2b00;
-
-box-shadow:0 5px 0 #d69e00;
-
-}
-
-.btn-blue{
-
-background:var(--azul);
-
-color:white;
-
-}
-
-.btn-orange{
-
-background:var(--naranja);
-
-color:white;
-
-}
-
-
-/* =====================================================
-   HERO
-===================================================== */
-
-.hero{
-
-background:
-
-linear-gradient(
-135deg,
-#FFF3BF,
-#FFFFFF 48%,
-#FFE4C7
-);
-
-padding:70px 20px;
-
-overflow:hidden;
-
-}
-
-.hero-container{
-
-max-width:1200px;
-
-margin:auto;
-
-display:grid;
-
-grid-template-columns:1.1fr .9fr;
-
-gap:50px;
-
-align-items:center;
-
-}
-
-.badge{
-
-display:inline-block;
-
-background:white;
-
-border:2px solid var(--amarillo);
-
-color:var(--azul);
-
-padding:8px 15px;
-
-border-radius:50px;
-
-font-size:13px;
-
-font-weight:900;
-
-margin-bottom:20px;
-
-}
-
-.hero h1{
-
-font-size:clamp(42px,6vw,72px);
-
-line-height:1;
-
-letter-spacing:-3px;
-
-color:var(--azul-oscuro);
-
-margin-bottom:22px;
-
-}
-
-.hero h1 span{
-
-color:var(--naranja);
-
-}
-
-.hero p{
-
-font-size:18px;
-
-color:var(--gris);
-
-max-width:620px;
-
-margin-bottom:30px;
-
-}
-
-.hero-buttons{
-
-display:flex;
-
-gap:12px;
-
-flex-wrap:wrap;
-
-}
-
-.hero-info{
-
-display:flex;
-
-gap:20px;
-
-margin-top:30px;
-
-flex-wrap:wrap;
-
-}
-
-.hero-info div{
-
-font-size:13px;
-
-font-weight:700;
-
-color:#475569;
-
-}
-
-.hero-card{
-
-background:white;
-
-border-radius:30px;
-
-padding:28px;
-
-box-shadow:var(--sombra);
-
-border:2px solid white;
-
-position:relative;
-
-}
-
-.hero-card::before{
-
-content:"";
-
-position:absolute;
-
-width:80px;
-
-height:80px;
-
-background:var(--amarillo);
-
-border-radius:50%;
-
-top:-30px;
-
-right:-20px;
-
-z-index:-1;
-
-}
-
-.hero-card h2{
-
-font-size:22px;
-
-margin-bottom:6px;
-
-}
-
-.hero-card>p{
-
-font-size:14px;
-
-margin-bottom:20px;
-
-}
-
-.search-box{
-
-display:flex;
-
-gap:8px;
-
-margin-bottom:20px;
-
-}
-
-.search-box input{
-
-flex:1;
-
-padding:14px;
-
-border:2px solid var(--borde);
-
-border-radius:12px;
-
-outline:none;
-
-}
-
-.search-box input:focus{
-
-border-color:var(--amarillo);
-
-}
-
-.quick-options{
-
-display:grid;
-
-grid-template-columns:1fr 1fr;
-
-gap:10px;
-
-}
-
-.quick{
-
-padding:13px;
-
-border-radius:12px;
-
-background:#F8FAFC;
-
-border:1px solid var(--borde);
-
-font-weight:700;
-
-font-size:13px;
-
-cursor:pointer;
-
-}
-
-.quick:hover{
-
-background:var(--amarillo-claro);
-
-border-color:var(--amarillo);
-
-}
-
-
-/* =====================================================
-   ESTADISTICAS
-===================================================== */
-
-.stats{
-
-max-width:1050px;
-
-margin:-30px auto 0;
-
-background:white;
-
-border-radius:20px;
-
-box-shadow:var(--sombra);
-
-display:grid;
-
-grid-template-columns:repeat(4,1fr);
-
-padding:25px;
-
-position:relative;
-
-z-index:2;
-
-}
-
-.stat{
-
-text-align:center;
-
-border-right:1px solid var(--borde);
-
-}
-
-.stat:last-child{
-
-border:none;
-
-}
-
-.stat strong{
-
-display:block;
-
-font-size:28px;
-
-color:var(--azul);
-
-}
-
-.stat span{
-
-font-size:12px;
-
-color:var(--gris);
-
-font-weight:700;
-
-}
-
-
-/* =====================================================
-   SECCIONES
-===================================================== */
-
-section{
-
-padding:80px 20px;
-
-}
+/* =========================================================
+   GENERAL
+========================================================= */
 
 .container{
+    width:min(1180px,92%);
+    margin:auto;
+}
 
-max-width:1200px;
+section{
+    padding:95px 0;
+}
 
-margin:auto;
+.section-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
 
+    color:var(--blue-tech);
+
+    font-size:13px;
+    font-weight:800;
+
+    text-transform:uppercase;
+    letter-spacing:1px;
+
+    margin-bottom:12px;
+}
+
+.section-label::before{
+    content:"";
+    width:24px;
+    height:3px;
+    background:var(--orange);
+    border-radius:20px;
 }
 
 .section-title{
-
-text-align:center;
-
-margin-bottom:40px;
-
+    color:var(--blue);
+    font-size:clamp(32px,4vw,46px);
+    line-height:1.1;
+    letter-spacing:-1.5px;
+    margin-bottom:15px;
 }
 
-.section-title small{
-
-color:var(--naranja);
-
-font-weight:900;
-
-text-transform:uppercase;
-
-letter-spacing:1px;
-
+.section-description{
+    color:var(--text-muted);
+    max-width:650px;
+    font-size:16px;
 }
 
-.section-title h2{
-
-font-size:38px;
-
-color:var(--azul-oscuro);
-
-margin:8px 0;
-
+.center-heading{
+    text-align:center;
+    margin-bottom:50px;
 }
 
-.section-title p{
-
-color:var(--gris);
-
-max-width:650px;
-
-margin:auto;
-
+.center-heading .section-description{
+    margin:auto;
 }
 
+/* =========================================================
+   BUTTONS
+========================================================= */
 
-/* =====================================================
-   SERVICIOS
-===================================================== */
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
 
-.services{
+    border:none;
+    border-radius:12px;
 
-display:grid;
+    padding:14px 22px;
 
-grid-template-columns:
-repeat(4,1fr);
+    font-size:14px;
+    font-weight:800;
 
-gap:18px;
-
+    transition:var(--transition);
 }
 
-.service{
-
-background:white;
-
-padding:25px;
-
-border-radius:20px;
-
-border:1px solid var(--borde);
-
-box-shadow:0 5px 20px rgba(0,0,0,.04);
-
-transition:.2s;
-
-cursor:pointer;
-
+.btn:hover{
+    transform:translateY(-2px);
 }
 
-.service:hover{
+.btn-orange{
+    background:var(--orange);
+    color:#fff;
+    box-shadow:0 7px 18px rgba(255,138,0,.25);
+}
 
-transform:translateY(-6px);
+.btn-orange:hover{
+    background:#e97b00;
+}
 
-box-shadow:var(--sombra);
+.btn-blue{
+    background:var(--blue-tech);
+    color:#fff;
+    box-shadow:0 7px 18px rgba(22,119,255,.2);
+}
 
-border-color:var(--amarillo);
+.btn-blue:hover{
+    background:#0966e6;
+}
 
+.btn-outline{
+    background:#fff;
+    color:var(--blue);
+    border:1px solid var(--border);
+}
+
+.btn-outline:hover{
+    border-color:var(--blue-tech);
+    color:var(--blue-tech);
+}
+
+.btn-white{
+    background:#fff;
+    color:var(--blue);
+}
+
+.btn-small{
+    padding:10px 15px;
+    font-size:12px;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(14px);
+
+    border-bottom:1px solid rgba(16,42,67,.07);
+}
+
+.nav-inner{
+    min-height:76px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+
+    color:var(--blue);
+
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-.6px;
+}
+
+.logo-icon{
+    width:43px;
+    height:43px;
+
+    border-radius:12px;
+
+    background:var(--blue);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    color:#fff;
+
+    box-shadow:4px 4px 0 var(--orange);
+}
+
+.logo-icon svg{
+    width:27px;
+    height:27px;
+}
+
+.logo-text span{
+    color:var(--blue-tech);
+}
+
+/* NAV */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    color:#4E6070;
+    font-size:13px;
+    font-weight:750;
+
+    position:relative;
+
+    transition:var(--transition);
+}
+
+.nav-links a::after{
+    content:"";
+
+    position:absolute;
+
+    width:0;
+    height:2px;
+
+    background:var(--orange);
+
+    bottom:-7px;
+    left:0;
+
+    transition:var(--transition);
+}
+
+.nav-links a:hover{
+    color:var(--blue);
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.mobile-menu{
+    display:none;
+
+    border:none;
+    background:var(--light);
+
+    width:42px;
+    height:42px;
+
+    border-radius:10px;
+
+    font-size:20px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at 90% 15%,rgba(22,119,255,.07),transparent 28%),
+        radial-gradient(circle at 5% 90%,rgba(255,138,0,.06),transparent 25%);
+
+    padding:80px 0 100px;
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border:1px solid rgba(22,119,255,.08);
+
+    border-radius:50%;
+
+    right:-280px;
+    top:-250px;
+}
+
+.hero-grid{
+    display:grid;
+
+    grid-template-columns:1.05fr .95fr;
+
+    gap:60px;
+
+    align-items:center;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    background:#EEF5FF;
+
+    color:var(--blue-tech);
+
+    border:1px solid #DCEAFF;
+
+    border-radius:50px;
+
+    padding:8px 13px;
+
+    font-size:12px;
+    font-weight:800;
+
+    margin-bottom:22px;
+}
+
+.hero-badge span{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#28B463;
+
+    box-shadow:0 0 0 4px rgba(40,180,99,.12);
+}
+
+.hero h1{
+    color:var(--blue);
+
+    font-size:clamp(43px,5.2vw,68px);
+
+    line-height:1.02;
+
+    letter-spacing:-3px;
+
+    margin-bottom:24px;
+}
+
+.hero h1 strong{
+    color:var(--blue-tech);
+}
+
+.hero h1 em{
+    color:var(--orange);
+    font-style:normal;
+}
+
+.hero-description{
+    max-width:650px;
+
+    color:var(--text-muted);
+
+    font-size:17px;
+
+    margin-bottom:30px;
+}
+
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.hero-benefits{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+
+    margin-top:28px;
+}
+
+.hero-benefit{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    color:#536574;
+
+    font-size:12px;
+    font-weight:750;
+}
+
+.hero-benefit b{
+    width:20px;
+    height:20px;
+
+    border-radius:6px;
+
+    background:#EAF2FF;
+
+    color:var(--blue-tech);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+}
+
+/* =========================================================
+   MASCOT
+========================================================= */
+
+.hero-visual{
+    position:relative;
+
+    min-height:500px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.mascot-stage{
+    width:440px;
+    height:440px;
+
+    position:relative;
+
+    background:#F4F8FC;
+
+    border-radius:38% 62% 55% 45% / 45% 45% 55% 55%;
+
+    border:1px solid #E2EAF2;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:var(--shadow);
+}
+
+/* decorative circles */
+
+.stage-circle{
+    position:absolute;
+
+    border-radius:50%;
+
+    border:1px solid rgba(22,119,255,.15);
+}
+
+.circle-one{
+    width:330px;
+    height:330px;
+}
+
+.circle-two{
+    width:410px;
+    height:410px;
+}
+
+/* MASCOT */
+
+.mascot{
+    width:230px;
+    height:330px;
+
+    position:relative;
+
+    z-index:5;
+
+    animation:floatMascot 4s ease-in-out infinite;
+}
+
+@keyframes floatMascot{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* helmet */
+
+.mascot-helmet{
+    position:absolute;
+
+    width:125px;
+    height:55px;
+
+    background:var(--orange);
+
+    border-radius:65px 65px 20px 20px;
+
+    top:10px;
+    left:53px;
+
+    border:5px solid var(--blue);
+
+    z-index:4;
+}
+
+.mascot-helmet::after{
+    content:"";
+
+    position:absolute;
+
+    width:145px;
+    height:14px;
+
+    background:var(--orange);
+
+    border:5px solid var(--blue);
+
+    border-radius:20px;
+
+    left:-15px;
+    bottom:-5px;
+}
+
+/* head */
+
+.mascot-head{
+    position:absolute;
+
+    width:108px;
+    height:105px;
+
+    background:#F4B28B;
+
+    border:5px solid var(--blue);
+
+    border-radius:42% 42% 47% 47%;
+
+    top:54px;
+    left:61px;
+
+    z-index:3;
+}
+
+.mascot-ear{
+    position:absolute;
+
+    width:16px;
+    height:25px;
+
+    background:#F4B28B;
+
+    border:4px solid var(--blue);
+
+    border-radius:50%;
+
+    top:35px;
+}
+
+.ear-left{
+    left:-14px;
+}
+
+.ear-right{
+    right:-14px;
+}
+
+.eye{
+    position:absolute;
+
+    width:9px;
+    height:11px;
+
+    background:var(--blue);
+
+    border-radius:50%;
+
+    top:42px;
+}
+
+.eye-left{
+    left:30px;
+}
+
+.eye-right{
+    right:30px;
+}
+
+.mascot-smile{
+    position:absolute;
+
+    width:32px;
+    height:15px;
+
+    border-bottom:4px solid var(--blue);
+
+    border-radius:0 0 30px 30px;
+
+    left:33px;
+    top:64px;
+}
+
+/* body */
+
+.mascot-body{
+    position:absolute;
+
+    width:145px;
+    height:140px;
+
+    background:var(--blue);
+
+    border:5px solid #0B2238;
+
+    border-radius:30px 30px 22px 22px;
+
+    top:147px;
+    left:43px;
+
+    z-index:2;
+}
+
+.mascot-shirt{
+    position:absolute;
+
+    width:65px;
+    height:55px;
+
+    background:var(--white);
+
+    border-radius:10px;
+
+    left:35px;
+    top:27px;
+}
+
+.mascot-shirt::after{
+    content:"RY";
+
+    color:var(--blue);
+
+    font-weight:900;
+
+    position:absolute;
+
+    left:18px;
+    top:14px;
+}
+
+/* arms */
+
+.mascot-arm{
+    position:absolute;
+
+    width:35px;
+    height:105px;
+
+    background:var(--blue);
+
+    border:5px solid #0B2238;
+
+    border-radius:25px;
+
+    top:165px;
+
+    z-index:1;
+}
+
+.arm-left{
+    left:18px;
+
+    transform:rotate(20deg);
+}
+
+.arm-right{
+    right:18px;
+
+    transform:rotate(-20deg);
+}
+
+/* hands */
+
+.mascot-hand{
+    position:absolute;
+
+    width:31px;
+    height:31px;
+
+    background:#F4B28B;
+
+    border:4px solid var(--blue);
+
+    border-radius:50%;
+
+    top:255px;
+
+    z-index:4;
+}
+
+.hand-left{
+    left:8px;
+}
+
+.hand-right{
+    right:8px;
+}
+
+/* toolbox */
+
+.toolbox{
+    position:absolute;
+
+    width:115px;
+    height:70px;
+
+    background:var(--orange);
+
+    border:5px solid var(--blue);
+
+    border-radius:12px;
+
+    right:-15px;
+    bottom:30px;
+
+    z-index:7;
+
+    transform:rotate(-4deg);
+}
+
+.toolbox::before{
+    content:"";
+
+    position:absolute;
+
+    width:45px;
+    height:15px;
+
+    border:5px solid var(--blue);
+
+    border-bottom:none;
+
+    border-radius:10px 10px 0 0;
+
+    top:-18px;
+    left:30px;
+}
+
+.toolbox::after{
+    content:"";
+
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    background:var(--blue);
+
+    border-radius:50%;
+
+    top:28px;
+    left:51px;
+}
+
+/* floating icons */
+
+.floating-icon{
+    position:absolute;
+
+    width:52px;
+    height:52px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    box-shadow:var(--shadow);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:23px;
+
+    animation:floatIcon 4s ease-in-out infinite;
+}
+
+@keyframes floatIcon{
+    0%,100%{
+        transform:translateY(0) rotate(0);
+    }
+
+    50%{
+        transform:translateY(-10px) rotate(4deg);
+    }
+}
+
+.icon-phone{
+    right:20px;
+    top:55px;
+}
+
+.icon-bolt{
+    left:25px;
+    top:80px;
+    animation-delay:.6s;
+}
+
+.icon-wrench{
+    right:0;
+    bottom:85px;
+    animation-delay:1s;
+}
+
+.icon-home{
+    left:20px;
+    bottom:55px;
+    animation-delay:1.4s;
+}
+
+/* =========================================================
+   TRUST BAR
+========================================================= */
+
+.trust-bar{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    background:#fff;
+}
+
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+}
+
+.trust-box{
+    padding:25px 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+
+    border-right:1px solid var(--border);
+}
+
+.trust-box:last-child{
+    border-right:none;
+}
+
+.trust-icon{
+    width:42px;
+    height:42px;
+
+    background:#EFF5FF;
+
+    color:var(--blue-tech);
+
+    border-radius:12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:19px;
+}
+
+.trust-box strong{
+    display:block;
+
+    color:var(--blue);
+
+    font-size:13px;
+}
+
+.trust-box span{
+    display:block;
+
+    color:var(--text-muted);
+
+    font-size:11px;
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services-section{
+    background:var(--white);
+}
+
+.services-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.service-card{
+    padding:27px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    transition:var(--transition);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.service-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:#F2F6FA;
+
+    right:-60px;
+    bottom:-60px;
+
+    transition:var(--transition);
+}
+
+.service-card:hover{
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-hover);
+
+    border-color:#D8E7F7;
+}
+
+.service-card:hover::after{
+    background:#EAF2FF;
 }
 
 .service-icon{
+    width:55px;
+    height:55px;
 
-width:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-height:55px;
+    background:#EFF5FF;
 
-border-radius:15px;
+    color:var(--blue-tech);
 
-display:flex;
+    border-radius:14px;
 
-align-items:center;
+    font-size:25px;
 
-justify-content:center;
+    margin-bottom:18px;
 
-font-size:28px;
-
-background:var(--amarillo-claro);
-
-margin-bottom:15px;
-
+    position:relative;
+    z-index:2;
 }
 
-.service h3{
-
-font-size:17px;
-
-margin-bottom:5px;
-
+.service-card:nth-child(2) .service-icon,
+.service-card:nth-child(5) .service-icon{
+    background:#FFF3E5;
+    color:var(--orange);
 }
 
-.service p{
+.service-card h3{
+    color:var(--blue);
 
-font-size:13px;
+    font-size:18px;
 
-color:var(--gris);
+    margin-bottom:8px;
 
+    position:relative;
+    z-index:2;
 }
 
+.service-card p{
+    color:var(--text-muted);
 
-/* =====================================================
-   BUSCADOR
-===================================================== */
+    font-size:13px;
 
-.search-section{
+    min-height:65px;
 
-background:#F1F8FC;
-
+    position:relative;
+    z-index:2;
 }
 
-.filters{
+.service-link{
+    display:inline-flex;
 
-background:white;
+    align-items:center;
 
-padding:25px;
+    gap:6px;
 
-border-radius:20px;
+    color:var(--blue-tech);
 
-box-shadow:var(--sombra);
+    font-size:12px;
 
-display:grid;
+    font-weight:850;
 
-grid-template-columns:
-1fr
-1fr
-1fr
-auto;
+    margin-top:15px;
 
-gap:12px;
-
-align-items:end;
-
+    position:relative;
+    z-index:2;
 }
 
-.form-control label{
-
-display:block;
-
-font-size:12px;
-
-font-weight:900;
-
-margin-bottom:6px;
-
-color:#475569;
-
+.service-link:hover{
+    color:var(--orange);
 }
 
-.form-control input,
-.form-control select{
+/* =========================================================
+   WHY US
+========================================================= */
 
-width:100%;
-
-padding:13px;
-
-border:2px solid var(--borde);
-
-border-radius:10px;
-
-outline:none;
-
-background:white;
-
+.why-section{
+    background:var(--light);
 }
 
-.technicians{
+.why-grid{
+    display:grid;
 
-display:grid;
+    grid-template-columns:repeat(4,1fr);
 
-grid-template-columns:
-repeat(4,1fr);
-
-gap:18px;
-
-margin-top:30px;
-
+    gap:18px;
 }
 
-.technician{
+.why-card{
+    background:#fff;
 
-background:white;
+    border:1px solid var(--border);
 
-border-radius:20px;
+    padding:28px 22px;
 
-padding:22px;
+    border-radius:var(--radius);
 
-border:1px solid var(--borde);
-
-box-shadow:0 5px 20px rgba(0,0,0,.04);
-
+    transition:var(--transition);
 }
 
-.tech-header{
-
-display:flex;
-
-gap:12px;
-
-align-items:center;
-
-margin-bottom:15px;
-
+.why-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
 }
 
-.avatar{
+.why-number{
+    color:#DCE6F0;
 
-width:55px;
+    font-size:12px;
+    font-weight:900;
 
-height:55px;
-
-border-radius:50%;
-
-background:var(--azul);
-
-color:white;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-font-size:18px;
-
-font-weight:900;
-
+    margin-bottom:18px;
 }
 
-.tech-header h3{
+.why-icon{
+    width:48px;
+    height:48px;
 
-font-size:16px;
+    border-radius:13px;
 
+    background:var(--blue);
+
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+
+    margin-bottom:17px;
 }
 
-.verified{
-
-color:var(--verde);
-
-font-size:11px;
-
-font-weight:900;
-
+.why-card:nth-child(even) .why-icon{
+    background:var(--orange);
 }
 
-.tech-tag{
+.why-card h3{
+    color:var(--blue);
 
-display:inline-block;
+    font-size:17px;
 
-background:#EFF6FF;
-
-color:var(--azul);
-
-padding:5px 8px;
-
-border-radius:7px;
-
-font-size:11px;
-
-font-weight:800;
-
-margin:2px;
-
+    margin-bottom:8px;
 }
 
-.stars{
+.why-card p{
+    color:var(--text-muted);
 
-color:#E49B00;
-
-font-weight:900;
-
-margin:10px 0;
-
+    font-size:13px;
 }
 
-.tech-info{
+/* =========================================================
+   HOW IT WORKS
+========================================================= */
 
-font-size:12px;
-
-color:var(--gris);
-
-margin:5px 0;
-
+.process-section{
+    background:#fff;
 }
 
-.tech-bottom{
+.process{
+    display:grid;
 
-border-top:1px solid var(--borde);
+    grid-template-columns:repeat(4,1fr);
 
-margin-top:15px;
+    position:relative;
 
-padding-top:15px;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
+    gap:25px;
 }
 
-.price{
+.process-line{
+    position:absolute;
 
-font-weight:900;
+    top:39px;
+    left:12%;
+    right:12%;
 
-color:var(--azul-oscuro);
+    height:2px;
 
-font-size:14px;
+    background:#DDE7F0;
 
+    z-index:0;
 }
 
+.process-step{
+    position:relative;
 
-/* =====================================================
-   FONSECA
-===================================================== */
+    z-index:1;
 
-.fonseca{
-
-background:
-
-linear-gradient(
-135deg,
-var(--azul-oscuro),
-var(--azul)
-);
-
-color:white;
-
+    text-align:center;
 }
 
-.fonseca-content{
+.process-number{
+    width:78px;
+    height:78px;
 
-display:grid;
+    margin:0 auto 20px;
 
-grid-template-columns:1fr 1fr;
+    border-radius:50%;
 
-gap:50px;
+    background:#fff;
 
-align-items:center;
+    border:7px solid #EEF4F8;
 
+    box-shadow:0 0 0 1px #DCE7EF;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--blue-tech);
+
+    font-size:21px;
+    font-weight:900;
 }
 
-.fonseca h2{
-
-font-size:42px;
-
-line-height:1.1;
-
-margin-bottom:15px;
-
+.process-step:nth-child(3) .process-number{
+    color:var(--orange);
 }
 
-.fonseca p{
+.process-step h3{
+    color:var(--blue);
 
-color:#DCEAF2;
+    font-size:16px;
 
+    margin-bottom:8px;
 }
 
-.location-card{
+.process-step p{
+    color:var(--text-muted);
 
-background:white;
+    font-size:12px;
 
-color:var(--texto);
+    max-width:210px;
 
-padding:28px;
-
-border-radius:25px;
-
-box-shadow:var(--sombra);
-
+    margin:auto;
 }
 
-.location-card h3{
+/* =========================================================
+   TECHNICIANS
+========================================================= */
 
-margin-bottom:15px;
-
+.technicians-section{
+    background:var(--light);
 }
 
-.location{
+.technicians-grid{
+    display:grid;
 
-display:flex;
+    grid-template-columns:repeat(5,1fr);
 
-align-items:center;
-
-gap:10px;
-
-padding:12px;
-
-border-radius:10px;
-
-background:#F8FAFC;
-
-margin-bottom:8px;
-
-font-weight:700;
-
-font-size:13px;
-
+    gap:16px;
 }
 
+.tech-card{
+    background:#fff;
 
-/* =====================================================
-   COMO FUNCIONA
-===================================================== */
+    border:1px solid var(--border);
 
-.steps{
+    border-radius:var(--radius);
 
-display:grid;
+    padding:23px 17px;
 
-grid-template-columns:
-repeat(3,1fr);
+    text-align:center;
 
-gap:25px;
-
+    transition:var(--transition);
 }
 
-.step{
-
-background:white;
-
-padding:30px;
-
-border-radius:20px;
-
-border:1px solid var(--borde);
-
-position:relative;
-
+.tech-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
 }
 
-.step-number{
+.tech-avatar{
+    width:76px;
+    height:76px;
 
-width:45px;
+    margin:0 auto 15px;
 
-height:45px;
+    border-radius:22px;
 
-border-radius:50%;
+    background:#EAF2FF;
 
-background:var(--amarillo);
+    color:var(--blue-tech);
 
-display:flex;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-align-items:center;
+    font-size:27px;
 
-justify-content:center;
+    font-weight:900;
 
-font-weight:900;
-
-font-size:20px;
-
-margin-bottom:15px;
-
+    border:1px solid #D8E7FF;
 }
 
-.step h3{
-
-margin-bottom:8px;
-
+.tech-avatar::before{
+    content:"👤";
 }
 
-.step p{
+.tech-card h3{
+    color:var(--blue);
 
-font-size:14px;
+    font-size:14px;
 
-color:var(--gris);
-
+    margin-bottom:5px;
 }
 
+.tech-specialty{
+    color:var(--orange);
 
-/* =====================================================
-   EQUIPO
-===================================================== */
+    font-size:11px;
 
-.team{
+    font-weight:850;
 
-background:#FFF8E1;
-
+    margin-bottom:8px;
 }
 
-.team-grid{
+.tech-card p{
+    color:var(--text-muted);
 
-display:grid;
-
-grid-template-columns:
-repeat(4,1fr);
-
-gap:18px;
-
+    font-size:11px;
 }
 
-.team-card{
+/* =========================================================
+   FORM
+========================================================= */
 
-background:white;
-
-border-radius:20px;
-
-padding:25px;
-
-text-align:center;
-
-border:2px solid transparent;
-
-transition:.2s;
-
+.request-section{
+    background:#fff;
 }
 
-.team-card:hover{
+.request-wrapper{
+    display:grid;
 
-border-color:var(--amarillo);
+    grid-template-columns:.8fr 1.2fr;
 
-transform:translateY(-5px);
+    gap:55px;
 
+    align-items:center;
 }
 
-.team-avatar{
-
-width:75px;
-
-height:75px;
-
-border-radius:50%;
-
-margin:auto;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-background:var(--naranja);
-
-color:white;
-
-font-size:22px;
-
-font-weight:900;
-
-margin-bottom:12px;
-
+.request-info{
+    position:relative;
 }
 
-.team-card h3{
+.request-info h2{
+    color:var(--blue);
 
-font-size:16px;
+    font-size:clamp(32px,4vw,45px);
 
+    line-height:1.1;
+
+    letter-spacing:-1.5px;
+
+    margin-bottom:17px;
 }
 
-.team-card p{
+.request-info p{
+    color:var(--text-muted);
 
-font-size:12px;
-
-color:var(--gris);
-
+    margin-bottom:25px;
 }
 
+.request-points{
+    display:grid;
 
-/* =====================================================
-   TECNICOS
-===================================================== */
-
-.join{
-
-background:#FFF;
-
+    gap:13px;
 }
 
-.join-box{
+.request-point{
+    display:flex;
 
-background:
+    align-items:center;
 
-linear-gradient(
-135deg,
-#FFE082,
-#FFB74D
-);
+    gap:10px;
 
-border-radius:30px;
+    color:#465A69;
 
-padding:50px;
+    font-size:13px;
 
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:30px;
-
+    font-weight:700;
 }
 
-.join-box h2{
+.request-point span{
+    width:25px;
+    height:25px;
 
-font-size:35px;
+    border-radius:8px;
 
-color:var(--azul-oscuro);
+    background:#EAF2FF;
 
+    color:var(--blue-tech);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.join-box p{
+.form-card{
+    background:#fff;
 
-max-width:650px;
+    border:1px solid var(--border);
 
-color:#574300;
+    border-radius:23px;
 
+    padding:30px;
+
+    box-shadow:var(--shadow);
 }
 
+.form-card h3{
+    color:var(--blue);
 
-/* =====================================================
-   FOOTER
-===================================================== */
+    font-size:22px;
 
-footer{
-
-background:#061E2E;
-
-color:#CBD5E1;
-
-padding:40px 20px;
-
+    margin-bottom:5px;
 }
 
-.footer{
+.form-card > p{
+    color:var(--text-muted);
 
-max-width:1200px;
+    font-size:12px;
 
-margin:auto;
-
-display:flex;
-
-justify-content:space-between;
-
-gap:30px;
-
+    margin-bottom:22px;
 }
 
-.footer h3{
+.form-grid{
+    display:grid;
 
-color:white;
+    grid-template-columns:1fr 1fr;
 
-margin-bottom:5px;
-
-}
-
-.footer small{
-
-color:#94A3B8;
-
-}
-
-
-/* =====================================================
-   MODAL
-===================================================== */
-
-.modal{
-
-position:fixed;
-
-inset:0;
-
-background:rgba(0,0,0,.65);
-
-z-index:500;
-
-display:none;
-
-align-items:center;
-
-justify-content:center;
-
-padding:20px;
-
-}
-
-.modal.active{
-
-display:flex;
-
-}
-
-.modal-content{
-
-background:white;
-
-width:min(550px,100%);
-
-max-height:90vh;
-
-overflow:auto;
-
-border-radius:25px;
-
-padding:30px;
-
-position:relative;
-
-}
-
-.close{
-
-position:absolute;
-
-right:18px;
-
-top:15px;
-
-width:35px;
-
-height:35px;
-
-border:none;
-
-border-radius:50%;
-
-background:#F1F5F9;
-
-font-size:20px;
-
-}
-
-.modal-content h2{
-
-color:var(--azul-oscuro);
-
-margin-bottom:5px;
-
-}
-
-.modal-description{
-
-font-size:13px;
-
-color:var(--gris);
-
-margin-bottom:20px;
-
+    gap:15px;
 }
 
 .form-group{
+    margin-bottom:15px;
+}
 
-margin-bottom:15px;
-
+.form-group.full{
+    grid-column:1/-1;
 }
 
 .form-group label{
+    display:block;
 
-display:block;
+    color:#425565;
 
-font-size:12px;
+    font-size:11px;
 
-font-weight:900;
+    font-weight:850;
 
-margin-bottom:5px;
-
+    margin-bottom:6px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea{
+    width:100%;
 
-width:100%;
+    border:1px solid #DCE5EC;
 
-padding:13px;
+    background:#FAFCFD;
 
-border:2px solid var(--borde);
+    border-radius:10px;
 
-border-radius:10px;
+    padding:12px 13px;
 
-outline:none;
+    outline:none;
 
-resize:vertical;
+    font-size:13px;
 
+    color:var(--dark);
+
+    transition:var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    background:#fff;
+
+    border-color:var(--blue-tech);
+
+    box-shadow:0 0 0 3px rgba(22,119,255,.08);
 }
 
 .form-group textarea{
+    min-height:110px;
 
-min-height:90px;
-
+    resize:vertical;
 }
 
-.success{
+.form-success{
+    display:none;
 
-display:none;
+    padding:13px;
 
-background:#DCFCE7;
+    margin-top:12px;
 
-color:#166534;
+    border-radius:10px;
 
-padding:15px;
+    background:#E9F8EF;
 
-border-radius:10px;
+    color:#207A43;
 
-font-size:13px;
+    font-size:12px;
 
-margin-top:15px;
-
-font-weight:700;
-
+    font-weight:750;
 }
 
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
 
-/* =====================================================
+.testimonials{
+    background:var(--light);
+}
+
+.testimonial-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.testimonial{
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:25px;
+
+    position:relative;
+}
+
+.quote{
+    color:#DCE8F3;
+
+    font-size:45px;
+
+    line-height:.8;
+
+    font-weight:900;
+}
+
+.stars{
+    color:var(--orange);
+
+    letter-spacing:2px;
+
+    font-size:13px;
+
+    margin:15px 0;
+}
+
+.testimonial p{
+    color:#4F6373;
+
+    font-size:13px;
+
+    margin-bottom:20px;
+}
+
+.client{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.client-avatar{
+    width:38px;
+    height:38px;
+
+    border-radius:11px;
+
+    background:var(--blue);
+
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:12px;
+
+    font-weight:900;
+}
+
+.client strong{
+    display:block;
+
+    color:var(--blue);
+
+    font-size:12px;
+}
+
+.client span{
+    color:#8A99A5;
+
+    font-size:10px;
+}
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.final-cta{
+    padding:90px 0;
+
+    background:var(--blue);
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.final-cta::before{
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:50%;
+
+    right:-170px;
+    top:-200px;
+}
+
+.final-grid{
+    display:grid;
+
+    grid-template-columns:1fr 280px;
+
+    gap:50px;
+
+    align-items:center;
+}
+
+.final-content{
+    position:relative;
+    z-index:2;
+}
+
+.final-content .section-label{
+    color:#72AAFF;
+}
+
+.final-content h2{
+    color:#fff;
+
+    font-size:clamp(35px,4vw,52px);
+
+    line-height:1.05;
+
+    letter-spacing:-1.5px;
+
+    margin-bottom:15px;
+}
+
+.final-content p{
+    color:#B7C8D6;
+
+    max-width:650px;
+
+    margin-bottom:25px;
+}
+
+/* small mascot */
+
+.final-mascot{
+    position:relative;
+
+    width:220px;
+    height:230px;
+
+    margin:auto;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+.final-mascot::after{
+    content:"🔧";
+
+    position:absolute;
+
+    right:8px;
+    bottom:20px;
+
+    width:55px;
+    height:55px;
+
+    border-radius:15px;
+
+    background:var(--orange);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:25px;
+
+    transform:rotate(-10deg);
+}
+
+.mini-mascot{
+    font-size:105px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    background:#0B2032;
+
+    color:#AFC0CC;
+
+    padding:55px 0 25px;
+}
+
+.footer-grid{
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr 1fr;
+
+    gap:40px;
+}
+
+.footer-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff;
+
+    font-size:20px;
+    font-weight:900;
+
+    margin-bottom:15px;
+}
+
+.footer-logo .mini-logo{
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:var(--orange);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.footer-description{
+    color:#8EA3B2;
+
+    max-width:330px;
+
+    font-size:12px;
+}
+
+.footer h4{
+    color:#fff;
+
+    font-size:13px;
+
+    margin-bottom:14px;
+}
+
+.footer-links{
+    display:grid;
+
+    gap:8px;
+}
+
+.footer-links a{
+    color:#8EA3B2;
+
+    font-size:12px;
+
+    transition:var(--transition);
+}
+
+.footer-links a:hover{
+    color:var(--orange);
+}
+
+.socials{
+    display:flex;
+
+    gap:8px;
+
+    margin-top:15px;
+}
+
+.social{
+    width:35px;
+    height:35px;
+
+    background:#17364E;
+
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#fff;
+
+    font-size:12px;
+
+    transition:var(--transition);
+}
+
+.social:hover{
+    background:var(--blue-tech);
+    transform:translateY(-2px);
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.08);
+
+    margin-top:40px;
+
+    padding-top:20px;
+
+    color:#718896;
+
+    font-size:10px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(7,25,40,.72);
+
+    backdrop-filter:blur(5px);
+
+    z-index:3000;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:min(520px,100%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    box-shadow:0 30px 80px rgba(0,0,0,.25);
+
+    position:relative;
+}
+
+.modal-close{
+    position:absolute;
+
+    top:15px;
+    right:15px;
+
+    width:35px;
+    height:35px;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:var(--light);
+
+    color:var(--blue);
+
+    font-size:20px;
+}
+
+.modal-box h2{
+    color:var(--blue);
+
+    font-size:26px;
+
+    margin-bottom:5px;
+}
+
+.modal-box > p{
+    color:var(--text-muted);
+
+    font-size:12px;
+
+    margin-bottom:22px;
+}
+
+/* =========================================================
    RESPONSIVE
-===================================================== */
+========================================================= */
 
-@media(max-width:950px){
+@media(max-width:1050px){
 
-.hero-container{
+    .nav-links{
+        gap:18px;
+    }
 
-grid-template-columns:1fr;
+    .hero-grid{
+        gap:35px;
+    }
 
+    .technicians-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .why-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
 
-.services{
+@media(max-width:850px){
 
-grid-template-columns:
-repeat(2,1fr);
+    section{
+        padding:75px 0;
+    }
 
+    .nav-links{
+        display:none;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .navbar .btn{
+        display:none;
+    }
+
+    .hero-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-content{
+        text-align:center;
+    }
+
+    .hero-description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-actions,
+    .hero-benefits{
+        justify-content:center;
+    }
+
+    .hero-visual{
+        min-height:420px;
+    }
+
+    .trust-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .trust-box:nth-child(2){
+        border-right:none;
+    }
+
+    .trust-box:nth-child(-n+2){
+        border-bottom:1px solid var(--border);
+    }
+
+    .services-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .process{
+        grid-template-columns:1fr 1fr;
+
+        row-gap:45px;
+    }
+
+    .process-line{
+        display:none;
+    }
+
+    .request-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .testimonial-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .final-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .final-content p{
+        margin-left:auto;
+        margin-right:auto;
+    }
 }
-
-.technicians{
-
-grid-template-columns:
-repeat(2,1fr);
-
-}
-
-.team-grid{
-
-grid-template-columns:
-repeat(2,1fr);
-
-}
-
-.stats{
-
-grid-template-columns:
-repeat(2,1fr);
-
-gap:20px;
-
-}
-
-.stat{
-
-border:none;
-
-}
-
-.fonseca-content{
-
-grid-template-columns:1fr;
-
-}
-
-.filters{
-
-grid-template-columns:1fr 1fr;
-
-}
-
-}
-
 
 @media(max-width:600px){
 
-.nav-links{
+    .container{
+        width:min(92%,500px);
+    }
 
-display:none;
+    .hero{
+        padding:55px 0 75px;
+    }
 
+    .hero h1{
+        font-size:43px;
+        letter-spacing:-2px;
+    }
+
+    .hero-description{
+        font-size:15px;
+    }
+
+    .hero-visual{
+        min-height:350px;
+    }
+
+    .mascot-stage{
+        width:310px;
+        height:310px;
+    }
+
+    .circle-one{
+        width:245px;
+        height:245px;
+    }
+
+    .circle-two{
+        width:300px;
+        height:300px;
+    }
+
+    .mascot{
+        transform:scale(.75);
+    }
+
+    .floating-icon{
+        width:43px;
+        height:43px;
+        font-size:18px;
+    }
+
+    .icon-phone{
+        right:0;
+        top:35px;
+    }
+
+    .icon-bolt{
+        left:0;
+        top:65px;
+    }
+
+    .icon-wrench{
+        right:0;
+        bottom:50px;
+    }
+
+    .icon-home{
+        left:0;
+        bottom:35px;
+    }
+
+    .trust-grid{
+        grid-template-columns:1fr;
+    }
+
+    .trust-box{
+        border-right:none!important;
+        border-bottom:1px solid var(--border);
+    }
+
+    .trust-box:last-child{
+        border-bottom:none;
+    }
+
+    .services-grid,
+    .why-grid,
+    .testimonial-grid{
+        grid-template-columns:1fr;
+    }
+
+    .process{
+        grid-template-columns:1fr;
+    }
+
+    .technicians-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .form-card{
+        padding:22px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+    }
+
+    .final-mascot{
+        width:180px;
+        height:180px;
+    }
+
+    .mini-mascot{
+        font-size:80px;
+    }
 }
 
-.navbar{
+@media(max-width:390px){
 
-height:65px;
+    .technicians-grid{
+        grid-template-columns:1fr;
+    }
 
-}
+    .hero h1{
+        font-size:38px;
+    }
 
-.hero{
-
-padding-top:50px;
-
-}
-
-.hero h1{
-
-font-size:45px;
-
-}
-
-.services,
-.technicians,
-.team-grid,
-.steps{
-
-grid-template-columns:1fr;
-
-}
-
-.stats{
-
-grid-template-columns:1fr 1fr;
-
-margin:0 15px;
-
-}
-
-.filters{
-
-grid-template-columns:1fr;
-
-}
-
-.join-box{
-
-padding:30px;
-
-flex-direction:column;
-
-align-items:flex-start;
-
-}
-
-.footer{
-
-flex-direction:column;
-
-}
-
-.hero-card{
-
-padding:20px;
-
-}
-
-}
-
-
-/* =====================================================
-   MAQUETA
-===================================================== */
-
-.demo-label{
-
-position:fixed;
-
-bottom:15px;
-
-right:15px;
-
-z-index:400;
-
-background:var(--azul-oscuro);
-
-color:white;
-
-padding:8px 13px;
-
-border-radius:30px;
-
-font-size:10px;
-
-font-weight:900;
-
-box-shadow:var(--sombra);
-
+    .hero-actions .btn{
+        width:100%;
+    }
 }
 
 </style>
-
 </head>
 
 
 <body>
 
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
 
-<header>
+<header class="navbar">
 
-<div class="navbar">
-
+<div class="container nav-inner">
 
 <a href="#inicio" class="logo">
 
-<span class="logo-icon">
-🔧
-</span>
+<div class="logo-icon">
 
-ReparaYa
+<svg viewBox="0 0 40 40" fill="none">
+
+<!-- casa -->
+<path
+d="M6 18L20 7L34 18V32H25V23H15V32H6V18Z"
+stroke="white"
+stroke-width="3"
+stroke-linejoin="round"/>
+
+<!-- rayo -->
+<path
+d="M22 13L16 22H21L18 29L26 19H21L22 13Z"
+fill="#FF8A00"/>
+
+</svg>
+
+</div>
+
+<div class="logo-text">
+Repara<span>Ya</span>
+</div>
 
 </a>
 
 
 <nav class="nav-links">
 
-<a href="#servicios">
-Servicios
-</a>
-
-<a href="#tecnicos">
-Técnicos
-</a>
-
-<a href="#como">
-Cómo funciona
-</a>
-
-<a href="#equipo">
-Equipo
-</a>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#tecnicos">Técnicos</a>
+<a href="#como-funciona">Cómo funciona</a>
+<a href="#contacto">Contacto</a>
 
 </nav>
 
 
 <button
-class="btn btn-yellow"
+class="btn btn-orange"
 onclick="abrirModal()">
 
 Solicitar servicio
@@ -1615,176 +2260,181 @@ Solicitar servicio
 </button>
 
 
+<button
+class="mobile-menu"
+onclick="toggleMobileMenu()">
+
+☰
+
+</button>
+
 </div>
 
 </header>
 
 
 
-<!-- =====================================================
+<!-- =========================================================
      HERO
-===================================================== -->
+========================================================= -->
+
+<main>
 
 <section class="hero" id="inicio">
 
-<div class="hero-container">
+<div class="container hero-grid">
 
 
-<div>
+<div class="hero-content">
 
-<span class="badge">
-📍 Exclusivo para Fonseca, La Guajira
-</span>
+<div class="hero-badge">
+
+<span></span>
+
+Servicio técnico integral para tu hogar
+
+</div>
 
 
 <h1>
 
-Encuentra un técnico
-<span>cerca de ti.</span>
+¿Algo dejó de funcionar?
+
+<br>
+
+<strong>Nosotros</strong>
+<em> lo solucionamos.</em>
 
 </h1>
 
 
-<p>
+<p class="hero-description">
 
-ReparaYa conecta a los habitantes de
-<strong>Fonseca</strong> con técnicos de confianza
-para solucionar problemas de electricidad,
-plomería, celulares, computadores,
-electrodomésticos y mucho más.
+Servicio técnico integral para tu hogar,
+con especialistas en tecnología,
+electrodomésticos, electricidad,
+plomería y mantenimiento.
 
 </p>
 
 
-<div class="hero-buttons">
-
-<a
-href="#tecnicos"
-class="btn btn-blue">
-
-🔎 Buscar técnico
-
-</a>
-
+<div class="hero-actions">
 
 <button
 class="btn btn-orange"
 onclick="abrirModal()">
 
-🛠️ Necesito una reparación
+🛠 Solicitar servicio
 
 </button>
 
-</div>
 
+<a
+href="#servicios"
+class="btn btn-outline">
 
-<div class="hero-info">
+Ver servicios →
 
-<div>
-✓ Técnicos verificados
-</div>
-
-<div>
-★ Calificaciones
-</div>
-
-<div>
-📍 Servicio a domicilio
-</div>
-
-</div>
+</a>
 
 </div>
 
 
+<div class="hero-benefits">
 
-<!-- BUSCADOR -->
+<div class="hero-benefit">
 
-<div class="hero-card">
+<b>✓</b>
 
-<h2>
-¿Qué necesitas solucionar?
-</h2>
+Técnicos especializados
 
-<p>
-Busca rápidamente un servicio en Fonseca.
-</p>
+</div>
 
+<div class="hero-benefit">
 
-<div class="search-box">
+<b>✓</b>
 
-<input
-id="heroSearch"
-placeholder="Ej: electricidad, celular..."
->
+Atención rápida
 
-<button
-class="btn btn-orange"
-onclick="buscarHero()">
+</div>
 
-Buscar
+<div class="hero-benefit">
 
-</button>
+<b>✓</b>
+
+Soluciones integrales
+
+</div>
+
+</div>
 
 </div>
 
 
-<div class="quick-options">
+
+<!-- MASCOTA -->
+
+<div class="hero-visual">
+
+<div class="mascot-stage">
+
+<div class="stage-circle circle-one"></div>
+
+<div class="stage-circle circle-two"></div>
 
 
-<div
-class="quick"
-onclick="seleccionarServicio('Electricidad')">
+<div class="floating-icon icon-phone">
+📱
+</div>
 
-💡 Electricidad
+<div class="floating-icon icon-bolt">
+⚡
+</div>
+
+<div class="floating-icon icon-wrench">
+🔧
+</div>
+
+<div class="floating-icon icon-home">
+🏠
+</div>
+
+
+<div class="mascot">
+
+<div class="mascot-helmet"></div>
+
+
+<div class="mascot-head">
+
+<div class="mascot-ear ear-left"></div>
+<div class="mascot-ear ear-right"></div>
+
+<div class="eye eye-left"></div>
+<div class="eye eye-right"></div>
+
+<div class="mascot-smile"></div>
 
 </div>
 
 
-<div
-class="quick"
-onclick="seleccionarServicio('Plomería')">
+<div class="mascot-body">
 
-🚿 Plomería
+<div class="mascot-shirt"></div>
 
 </div>
 
 
-<div
-class="quick"
-onclick="seleccionarServicio('Celulares')">
+<div class="mascot-arm arm-left"></div>
+<div class="mascot-arm arm-right"></div>
 
-📱 Celulares
-
-</div>
+<div class="mascot-hand hand-left"></div>
+<div class="mascot-hand hand-right"></div>
 
 
-<div
-class="quick"
-onclick="seleccionarServicio('Computadores')">
-
-💻 Computadores
+<div class="toolbox"></div>
 
 </div>
-
-
-<div
-class="quick"
-onclick="seleccionarServicio('Electrodomésticos')">
-
-🔌 Electrodomésticos
-
-</div>
-
-
-<div
-class="quick"
-onclick="seleccionarServicio('Mantenimiento')">
-
-🛠️ Mantenimiento
-
-</div>
-
 
 </div>
 
@@ -1797,186 +2447,139 @@ onclick="seleccionarServicio('Mantenimiento')">
 
 
 
-<!-- =====================================================
-     ESTADISTICAS
-===================================================== -->
+<!-- =========================================================
+     TRUST BAR
+========================================================= -->
 
-<div class="stats">
+<div class="trust-bar">
+
+<div class="container trust-grid">
 
 
-<div class="stat">
+<div class="trust-box">
+
+<div class="trust-icon">
+✓
+</div>
+
+<div>
 
 <strong>
-4
+Especialistas
 </strong>
 
 <span>
-Técnicos en esta maqueta
+Personal capacitado
 </span>
 
 </div>
 
+</div>
 
-<div class="stat">
+
+<div class="trust-box">
+
+<div class="trust-icon">
+⚡
+</div>
+
+<div>
 
 <strong>
-6+
+Respuesta rápida
 </strong>
 
 <span>
-Categorías de servicio
+Cuando nos necesitas
 </span>
 
 </div>
 
+</div>
 
-<div class="stat">
+
+<div class="trust-box">
+
+<div class="trust-icon">
+🛡
+</div>
+
+<div>
 
 <strong>
-4.8★
+Servicio seguro
 </strong>
 
 <span>
-Calificación promedio
+Pensado para tu hogar
 </span>
 
 </div>
 
+</div>
 
-<div class="stat">
+
+<div class="trust-box">
+
+<div class="trust-icon">
+🏠
+</div>
+
+<div>
 
 <strong>
-100%
+Todo en un lugar
 </strong>
 
 <span>
-Enfocado en Fonseca
+Soluciones integrales
 </span>
 
 </div>
 
+</div>
+
+</div>
 
 </div>
 
 
 
-<!-- =====================================================
+<!-- =========================================================
      SERVICIOS
-===================================================== -->
+========================================================= -->
 
-<section id="servicios">
+<section
+class="services-section"
+id="servicios">
 
 <div class="container">
 
+<div class="center-heading">
 
-<div class="section-title">
+<div class="section-label">
+Nuestros servicios
+</div>
 
-<small>
-¿Qué necesitas?
-</small>
-
-<h2>
-Soluciones para tu hogar
+<h2 class="section-title">
+Solucionamos lo que tu hogar necesita
 </h2>
 
-<p>
-Encuentra el servicio que necesitas y descubre
-técnicos disponibles en Fonseca.
+<p class="section-description">
+
+Desde una falla eléctrica hasta la reparación
+de un dispositivo. Tenemos una solución
+para las necesidades de tu hogar.
+
 </p>
 
 </div>
 
 
-<div class="services">
+<div class="services-grid">
 
 
-<div
-class="service"
-onclick="seleccionarServicio('Electricidad')">
-
-<div class="service-icon">
-💡
-</div>
-
-<h3>
-Electricidad
-</h3>
-
-<p>
-Instalaciones, enchufes,
-cortocircuitos y mantenimiento.
-</p>
-
-</div>
-
-
-
-<div
-class="service"
-onclick="seleccionarServicio('Plomería')">
-
-<div class="service-icon">
-🚿
-</div>
-
-<h3>
-Plomería
-</h3>
-
-<p>
-Fugas, tuberías, grifos
-y reparaciones.
-</p>
-
-</div>
-
-
-
-<div
-class="service"
-onclick="seleccionarServicio('Celulares')">
-
-<div class="service-icon">
-📱
-</div>
-
-<h3>
-Celulares
-</h3>
-
-<p>
-Pantallas, baterías,
-software y reparación.
-</p>
-
-</div>
-
-
-
-<div
-class="service"
-onclick="seleccionarServicio('Computadores')">
-
-<div class="service-icon">
-💻
-</div>
-
-<h3>
-Computadores
-</h3>
-
-<p>
-Formateo, mantenimiento
-y problemas de software.
-</p>
-
-</div>
-
-
-
-<div
-class="service"
-onclick="seleccionarServicio('Electrodomésticos')">
+<div class="service-card">
 
 <div class="service-icon">
 🔌
@@ -1987,75 +2590,155 @@ Electrodomésticos
 </h3>
 
 <p>
-Refrigeradores, lavadoras
-y otros equipos.
+Reparación y mantenimiento de neveras,
+lavadoras, ventiladores, microondas
+y otros equipos del hogar.
 </p>
+
+<a
+href="#contacto"
+class="service-link">
+
+Ver servicio →
+
+</a>
 
 </div>
 
 
-
-<div
-class="service"
-onclick="seleccionarServicio('Mantenimiento')">
+<div class="service-card">
 
 <div class="service-icon">
-🛠️
+📱
 </div>
 
 <h3>
-Mantenimiento
+Tecnología y dispositivos
 </h3>
 
 <p>
-Reparaciones y mantenimiento
-general para el hogar.
+Soluciones para celulares,
+tablets, computadores y otros
+dispositivos electrónicos.
 </p>
+
+<a
+href="#contacto"
+class="service-link">
+
+Ver servicio →
+
+</a>
 
 </div>
 
 
-
-<div
-class="service"
-onclick="seleccionarServicio('Aire acondicionado')">
+<div class="service-card">
 
 <div class="service-icon">
-❄️
+💡
 </div>
 
 <h3>
-Aire acondicionado
+Electricidad
 </h3>
 
 <p>
-Instalación, limpieza
-y mantenimiento.
+Instalaciones, reparaciones,
+enchufes, iluminación y revisión
+de problemas eléctricos.
 </p>
+
+<a
+href="#contacto"
+class="service-link">
+
+Ver servicio →
+
+</a>
 
 </div>
 
 
-
-<div
-class="service"
-onclick="seleccionarServicio('Otros')">
+<div class="service-card">
 
 <div class="service-icon">
-➕
+🚿
 </div>
 
 <h3>
-Otro servicio
+Plomería
 </h3>
 
 <p>
-Cuéntanos qué necesitas
-solucionar.
+Fugas, tuberías, grifos,
+desagües y soluciones
+para problemas de agua.
 </p>
+
+<a
+href="#contacto"
+class="service-link">
+
+Ver servicio →
+
+</a>
 
 </div>
 
+
+<div class="service-card">
+
+<div class="service-icon">
+🏠
+</div>
+
+<h3>
+Instalaciones
+</h3>
+
+<p>
+Instalación de equipos,
+dispositivos y elementos
+para mejorar tu hogar.
+</p>
+
+<a
+href="#contacto"
+class="service-link">
+
+Ver servicio →
+
+</a>
+
+</div>
+
+
+<div class="service-card">
+
+<div class="service-icon">
+🛠
+</div>
+
+<h3>
+Mantenimiento general
+</h3>
+
+<p>
+Revisión, mantenimiento preventivo
+y reparaciones generales
+para mantener tu hogar funcionando.
+</p>
+
+<a
+href="#contacto"
+class="service-link">
+
+Ver servicio →
+
+</a>
+
+</div>
 
 </div>
 
@@ -2065,325 +2748,237 @@ solucionar.
 
 
 
-<!-- =====================================================
-     BUSCADOR DE TECNICOS
-===================================================== -->
+<!-- =========================================================
+     WHY US
+========================================================= -->
+
+<section class="why-section">
+
+<div class="container">
+
+<div class="center-heading">
+
+<div class="section-label">
+¿Por qué elegirnos?
+</div>
+
+<h2 class="section-title">
+Una solución pensada para darte tranquilidad
+</h2>
+
+<p class="section-description">
+
+Queremos que cuando algo falle,
+sepas exactamente a quién acudir.
+
+</p>
+
+</div>
+
+
+<div class="why-grid">
+
+
+<div class="why-card">
+
+<div class="why-number">
+01
+</div>
+
+<div class="why-icon">
+✓
+</div>
+
+<h3>
+Especialistas
+</h3>
+
+<p>
+Técnicos preparados para cada tipo
+de problema y necesidad.
+</p>
+
+</div>
+
+
+<div class="why-card">
+
+<div class="why-number">
+02
+</div>
+
+<div class="why-icon">
+⚡
+</div>
+
+<h3>
+Rapidez
+</h3>
+
+<p>
+Respondemos de manera ágil cuando
+más nos necesitas.
+</p>
+
+</div>
+
+
+<div class="why-card">
+
+<div class="why-number">
+03
+</div>
+
+<div class="why-icon">
+🛡
+</div>
+
+<h3>
+Confianza
+</h3>
+
+<p>
+Trabajamos pensando siempre
+en la seguridad de tu hogar.
+</p>
+
+</div>
+
+
+<div class="why-card">
+
+<div class="why-number">
+04
+</div>
+
+<div class="why-icon">
+🏠
+</div>
+
+<h3>
+Soluciones integrales
+</h3>
+
+<p>
+Un solo servicio para diferentes
+necesidades del hogar.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+     HOW IT WORKS
+========================================================= -->
 
 <section
-class="search-section"
-id="tecnicos">
+class="process-section"
+id="como-funciona">
 
 <div class="container">
 
+<div class="center-heading">
 
-<div class="section-title">
+<div class="section-label">
+Proceso sencillo
+</div>
 
-<small>
-Técnicos locales
-</small>
-
-<h2>
-Encuentra a quien necesitas
+<h2 class="section-title">
+¿Cómo funciona?
 </h2>
 
-<p>
-Todos los perfiles de esta maqueta están
-ubicados en Fonseca, La Guajira.
-</p>
+<p class="section-description">
 
-</div>
-
-
-<div class="filters">
-
-
-<div class="form-control">
-
-<label>
-Servicio
-</label>
-
-<select id="serviceFilter">
-
-<option value="">
-Todos
-</option>
-
-<option>
-Electricidad
-</option>
-
-<option>
-Plomería
-</option>
-
-<option>
-Celulares
-</option>
-
-<option>
-Computadores
-</option>
-
-<option>
-Electrodomésticos
-</option>
-
-<option>
-Mantenimiento
-</option>
-
-</select>
-
-</div>
-
-
-
-<div class="form-control">
-
-<label>
-Zona de Fonseca
-</label>
-
-<select id="zoneFilter">
-
-<option value="">
-Toda Fonseca
-</option>
-
-<option>
-Centro
-</option>
-
-<option>
-El Carmen
-</option>
-
-<option>
-San Agustín
-</option>
-
-<option>
-Las Delicias
-</option>
-
-</select>
-
-</div>
-
-
-
-<div class="form-control">
-
-<label>
-Buscar técnico
-</label>
-
-<input
-id="nameFilter"
-placeholder="Nombre o especialidad">
-
-</div>
-
-
-
-<button
-class="btn btn-blue"
-onclick="filtrarTecnicos()">
-
-Buscar
-
-</button>
-
-
-</div>
-
-
-<div
-class="technicians"
-id="technicians">
-
-</div>
-
-
-</div>
-
-</section>
-
-
-
-<!-- =====================================================
-     FONSECA
-===================================================== -->
-
-<section class="fonseca">
-
-<div class="container fonseca-content">
-
-
-<div>
-
-<small>
-📍 NUESTRO ENFOQUE
-</small>
-
-<h2>
-Una solución pensada para Fonseca.
-</h2>
-
-<p>
-
-ReparaYa nace como una propuesta local para
-facilitar la conexión entre quienes necesitan
-una reparación y los técnicos que ofrecen sus
-servicios dentro de Fonseca.
-
-</p>
-
-<br>
-
-<p>
-
-La idea es comenzar de manera sencilla:
-una plataforma digital donde las personas
-puedan encontrar, comparar y contactar
-técnicos de confianza.
+Resolver un problema en casa no debería
+convertirse en otro problema.
 
 </p>
 
 </div>
 
 
+<div class="process">
 
-<div class="location-card">
-
-<h3>
-📍 Zonas de referencia
-</h3>
+<div class="process-line"></div>
 
 
-<div class="location">
-📍 Centro de Fonseca
-</div>
+<div class="process-step">
 
-<div class="location">
-📍 El Carmen
-</div>
-
-<div class="location">
-📍 San Agustín
-</div>
-
-<div class="location">
-📍 Las Delicias
-</div>
-
-<div class="location">
-📍 Otras zonas de Fonseca
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- =====================================================
-     COMO FUNCIONA
-===================================================== -->
-
-<section id="como">
-
-<div class="container">
-
-
-<div class="section-title">
-
-<small>
-Simple y rápido
-</small>
-
-<h2>
-¿Cómo funciona ReparaYa?
-</h2>
-
-<p>
-La experiencia está pensada para que el usuario
-pueda solucionar su problema en pocos pasos.
-</p>
-
-</div>
-
-
-<div class="steps">
-
-
-<div class="step">
-
-<div class="step-number">
+<div class="process-number">
 1
 </div>
 
 <h3>
-Cuéntanos qué necesitas
+Cuéntanos el problema
 </h3>
 
 <p>
-
-Selecciona el tipo de reparación,
-describe el problema y dinos
-en qué zona de Fonseca estás.
-
+Explícanos qué está pasando
+con tu hogar o dispositivo.
 </p>
 
 </div>
 
 
+<div class="process-step">
 
-<div class="step">
-
-<div class="step-number">
+<div class="process-number">
 2
 </div>
 
 <h3>
-Compara técnicos
+Asignamos un especialista
 </h3>
 
 <p>
-
-Consulta la experiencia,
-calificación, especialidad,
-zona y precio aproximado.
-
+Buscamos el perfil adecuado
+para solucionar tu problema.
 </p>
 
 </div>
 
 
+<div class="process-step">
 
-<div class="step">
-
-<div class="step-number">
+<div class="process-number">
 3
 </div>
 
 <h3>
-Solicita el servicio
+Revisamos y solucionamos
 </h3>
 
 <p>
-
-Contacta al técnico y coordina
-la atención a domicilio.
-
+El especialista revisa la situación
+y realiza el trabajo necesario.
 </p>
 
 </div>
 
+
+<div class="process-step">
+
+<div class="process-number">
+4
+</div>
+
+<h3>
+Tu hogar vuelve a funcionar
+</h3>
+
+<p>
+Listo. El problema está solucionado
+y tú puedes continuar con tu día.
+</p>
+
+</div>
 
 </div>
 
@@ -2393,108 +2988,137 @@ la atención a domicilio.
 
 
 
-<!-- =====================================================
-     EQUIPO
-===================================================== -->
+<!-- =========================================================
+     TECHNICIANS
+========================================================= -->
 
 <section
-class="team"
-id="equipo">
+class="technicians-section"
+id="tecnicos">
 
 <div class="container">
 
+<div class="center-heading">
 
-<div class="section-title">
-
-<small>
+<div class="section-label">
 Nuestro equipo
-</small>
+</div>
 
-<h2>
-Los creadores de ReparaYa
+<h2 class="section-title">
+Nuestros técnicos
 </h2>
 
-<p>
-Equipo encargado de desarrollar esta propuesta
-de emprendimiento e innovación.
+<p class="section-description">
+
+Conoce al equipo que hace posible
+que cada problema encuentre una solución.
+
 </p>
 
 </div>
 
 
-<div class="team-grid">
+<div class="technicians-grid">
 
 
-<div class="team-card">
+<div class="tech-card">
 
-<div class="team-avatar">
-MB
-</div>
+<div class="tech-avatar"></div>
 
 <h3>
-Manuel Brito
+[NOMBRE DEL INTEGRANTE 1]
 </h3>
 
+<div class="tech-specialty">
+Tecnología
+</div>
+
 <p>
-Equipo ReparaYa
+Especialista encargado de soluciones
+para dispositivos y equipos tecnológicos.
 </p>
 
 </div>
 
 
+<div class="tech-card">
 
-<div class="team-card">
-
-<div class="team-avatar">
-DG
-</div>
+<div class="tech-avatar"></div>
 
 <h3>
-Daiver Godoi
+[NOMBRE DEL INTEGRANTE 2]
 </h3>
 
+<div class="tech-specialty">
+Electrodomésticos
+</div>
+
 <p>
-Equipo ReparaYa
+Enfocado en reparación y mantenimiento
+de equipos para el hogar.
 </p>
 
 </div>
 
 
+<div class="tech-card">
 
-<div class="team-card">
-
-<div class="team-avatar">
-RR
-</div>
+<div class="tech-avatar"></div>
 
 <h3>
-Rouse Rodríguez
+[NOMBRE DEL INTEGRANTE 3]
 </h3>
 
+<div class="tech-specialty">
+Plomería
+</div>
+
 <p>
-Equipo ReparaYa
+Especialista en instalaciones hidráulicas,
+tuberías y reparaciones.
 </p>
 
 </div>
 
 
+<div class="tech-card">
 
-<div class="team-card">
-
-<div class="team-avatar">
-JS
-</div>
+<div class="tech-avatar"></div>
 
 <h3>
-Jhossue Sanjuan
+[NOMBRE DEL INTEGRANTE 4]
 </h3>
 
+<div class="tech-specialty">
+Electricidad
+</div>
+
 <p>
-Equipo ReparaYa
+Encargado de instalaciones y soluciones
+para problemas eléctricos.
 </p>
 
 </div>
 
+
+<div class="tech-card">
+
+<div class="tech-avatar"></div>
+
+<h3>
+[NOMBRE DEL INTEGRANTE 5]
+</h3>
+
+<div class="tech-specialty">
+Mantenimiento
+</div>
+
+<p>
+Apoya las diferentes necesidades
+de mantenimiento general del hogar.
+</p>
+
+</div>
 
 </div>
 
@@ -2504,158 +3128,156 @@ Equipo ReparaYa
 
 
 
-<!-- =====================================================
-     TECNICOS
-===================================================== -->
+<!-- =========================================================
+     REQUEST SERVICE
+========================================================= -->
 
-<section class="join">
+<section
+class="request-section"
+id="contacto">
 
-<div class="container">
+<div class="container request-wrapper">
 
 
-<div class="join-box">
+<div class="request-info">
 
-<div>
+<div class="section-label">
+Estamos para ayudarte
+</div>
 
 <h2>
-¿Eres técnico?
+Cuéntanos qué está pasando.
 </h2>
 
 <p>
-
-Forma parte de la red de técnicos de
-ReparaYa y encuentra nuevas oportunidades
-de trabajo en Fonseca.
-
+Completa el formulario y déjanos conocer
+el problema. Encontraremos la solución
+adecuada para tu hogar.
 </p>
 
-</div>
 
+<div class="request-points">
 
-<button
-class="btn btn-blue"
-onclick="abrirTecnico()">
+<div class="request-point">
 
-Quiero ser técnico
+<span>✓</span>
 
-</button>
-
+Atención para diferentes necesidades
 
 </div>
 
+<div class="request-point">
+
+<span>✓</span>
+
+Especialistas según el servicio
+
 </div>
 
-</section>
+<div class="request-point">
+
+<span>✓</span>
+
+Proceso sencillo y rápido
+
+</div>
+
+<div class="request-point">
+
+<span>✓</span>
+
+Servicio pensado para tu hogar
+
+</div>
+
+</div>
+
+</div>
 
 
 
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-<div class="footer">
-
-
-<div>
+<div class="form-card">
 
 <h3>
-🔧 ReparaYa
+Solicitar servicio
 </h3>
 
-<small>
-Técnicos y reparaciones en Fonseca,
-La Guajira.
-</small>
-
-</div>
-
-
-<div>
-
-<small>
-Proyecto académico de creatividad
-e innovación.
-</small>
-
-</div>
-
-
-</div>
-
-</footer>
-
-
-
-<!-- =====================================================
-     MODAL SOLICITUD
-===================================================== -->
-
-<div
-class="modal"
-id="modalSolicitud">
-
-
-<div class="modal-content">
-
-
-<button
-class="close"
-onclick="cerrarModal()">
-
-×
-</button>
-
-
-<h2>
-Solicitar un servicio
-</h2>
-
-<p class="modal-description">
-
-Cuéntanos qué problema tienes.
-Esta solicitud es una simulación
-para la maqueta.
-
+<p>
+Déjanos tus datos y describe brevemente
+lo que necesitas.
 </p>
 
 
 <form
-id="requestForm"
-onsubmit="enviarSolicitud(event)">
+id="serviceForm"
+onsubmit="enviarFormulario(event)">
+
+<div class="form-grid">
 
 
 <div class="form-group">
 
 <label>
-Nombre
+Nombre completo
 </label>
 
 <input
+type="text"
 required
-id="clientName"
-placeholder="Escribe tu nombre">
+placeholder="Tu nombre">
 
 </div>
 
 
+<div class="form-group">
+
+<label>
+Teléfono
+</label>
+
+<input
+type="tel"
+required
+placeholder="300 000 0000">
+
+</div>
+
 
 <div class="form-group">
 
 <label>
-Servicio
+Correo electrónico
 </label>
 
-<select
+<input
+type="email"
 required
-id="requestService">
+placeholder="correo@ejemplo.com">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Tipo de servicio
+</label>
+
+<select required>
 
 <option value="">
 Selecciona un servicio
 </option>
 
 <option>
+Electrodomésticos
+</option>
+
+<option>
+Tecnología
+</option>
+
+<option>
 Electricidad
 </option>
 
@@ -2664,15 +3286,7 @@ Plomería
 </option>
 
 <option>
-Celulares
-</option>
-
-<option>
-Computadores
-</option>
-
-<option>
-Electrodomésticos
+Instalación
 </option>
 
 <option>
@@ -2680,7 +3294,7 @@ Mantenimiento
 </option>
 
 <option>
-Aire acondicionado
+Otro
 </option>
 
 </select>
@@ -2688,75 +3302,43 @@ Aire acondicionado
 </div>
 
 
-
-<div class="form-group">
+<div class="form-group full">
 
 <label>
-Describe el problema
+Descripción del problema
 </label>
 
 <textarea
 required
-id="problem"
-placeholder="Ejemplo: el aire acondicionado no enfría..."></textarea>
+placeholder="Cuéntanos qué está pasando..."></textarea>
 
 </div>
 
 
-
-<div class="form-group">
-
-<label>
-Zona de Fonseca
-</label>
-
-<select required>
-
-<option>
-Centro
-</option>
-
-<option>
-El Carmen
-</option>
-
-<option>
-San Agustín
-</option>
-
-<option>
-Las Delicias
-</option>
-
-<option>
-Otra zona de Fonseca
-</option>
-
-</select>
-
-</div>
-
-
+<div class="form-group full">
 
 <button
+type="submit"
 class="btn btn-orange"
 style="width:100%;">
 
-Enviar solicitud
+🛠 Solicitar servicio
 
 </button>
 
-
-<div
-class="success"
-id="successMessage">
-
-✓ Solicitud enviada correctamente.
-Un técnico de Fonseca podría ponerse
-en contacto contigo.
+</div>
 
 </div>
 
+
+<div
+class="form-success"
+id="formSuccess">
+
+✓ Solicitud registrada correctamente.
+Nos pondremos en contacto contigo.
+
+</div>
 
 </form>
 
@@ -2764,42 +3346,421 @@ en contacto contigo.
 
 </div>
 
+</section>
 
 
-<!-- =====================================================
-     MODAL TÉCNICO
-===================================================== -->
 
-<div
-class="modal"
-id="modalTecnico">
+<!-- =========================================================
+     TESTIMONIALS
+========================================================= -->
+
+<section class="testimonials">
+
+<div class="container">
+
+<div class="center-heading">
+
+<div class="section-label">
+Opiniones
+</div>
+
+<h2 class="section-title">
+Lo que dicen nuestros clientes
+</h2>
+
+<p class="section-description">
+
+Testimonios ficticios utilizados únicamente
+como parte de esta maqueta.
+
+</p>
+
+</div>
 
 
-<div class="modal-content">
+<div class="testimonial-grid">
+
+
+<div class="testimonial">
+
+<div class="quote">
+“
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+“Me ayudaron con un problema eléctrico
+que llevaba varios días intentando resolver.
+El proceso fue rápido y sencillo.”
+</p>
+
+
+<div class="client">
+
+<div class="client-avatar">
+AM
+</div>
+
+<div>
+
+<strong>
+Andrea M.
+</strong>
+
+<span>
+Cliente de maqueta
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="testimonial">
+
+<div class="quote">
+“
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+“Necesitaba reparar un electrodoméstico
+y fue muy fácil explicar lo que estaba
+pasando. Excelente atención.”
+</p>
+
+
+<div class="client">
+
+<div class="client-avatar">
+JR
+</div>
+
+<div>
+
+<strong>
+Juan R.
+</strong>
+
+<span>
+Cliente de maqueta
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="testimonial">
+
+<div class="quote">
+“
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+“Me gustó poder encontrar diferentes
+tipos de servicios en un mismo lugar.
+La propuesta es muy práctica.”
+</p>
+
+
+<div class="client">
+
+<div class="client-avatar">
+LM
+</div>
+
+<div>
+
+<strong>
+Laura M.
+</strong>
+
+<span>
+Cliente de maqueta
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FINAL CTA
+========================================================= -->
+
+<section class="final-cta">
+
+<div class="container final-grid">
+
+
+<div class="final-content">
+
+<div class="section-label">
+ReparaYa
+</div>
+
+<h2>
+Tu problema tiene solución.
+</h2>
+
+<p>
+Cuéntanos qué está pasando y encontraremos
+la solución adecuada para tu hogar.
+Porque cuando algo falla, lo importante
+es saber a quién acudir.
+</p>
 
 
 <button
-class="close"
-onclick="cerrarTecnico()">
+class="btn btn-orange"
+onclick="abrirModal()">
+
+Solicitar servicio →
+
+</button>
+
+</div>
+
+
+<div class="final-mascot">
+
+<div class="mini-mascot">
+👨‍🔧
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<div class="container">
+
+
+<div class="footer-grid">
+
+
+<div>
+
+<div class="footer-logo">
+
+<div class="mini-logo">
+🔧
+</div>
+
+ReparaYa
+
+</div>
+
+<p class="footer-description">
+
+Todo para tu hogar, en un solo lugar.
+Servicios técnicos integrales para ayudarte
+a resolver los problemas de tu hogar.
+
+</p>
+
+
+<div class="socials">
+
+<a href="#" class="social">
+f
+</a>
+
+<a href="#" class="social">
+ig
+</a>
+
+<a href="#" class="social">
+in
+</a>
+
+<a href="#" class="social">
+wa
+</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h4>
+Servicios
+</h4>
+
+<div class="footer-links">
+
+<a href="#servicios">
+Electrodomésticos
+</a>
+
+<a href="#servicios">
+Tecnología
+</a>
+
+<a href="#servicios">
+Electricidad
+</a>
+
+<a href="#servicios">
+Plomería
+</a>
+
+<a href="#servicios">
+Mantenimiento
+</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h4>
+Empresa
+</h4>
+
+<div class="footer-links">
+
+<a href="#inicio">
+Inicio
+</a>
+
+<a href="#tecnicos">
+Técnicos
+</a>
+
+<a href="#como-funciona">
+Cómo funciona
+</a>
+
+<a href="#contacto">
+Contacto
+</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h4>
+Contacto
+</h4>
+
+<div class="footer-links">
+
+<a href="#">
+📞 +57 300 000 0000
+</a>
+
+<a href="#">
+✉️ contacto@reparaya.com
+</a>
+
+<a href="#">
+📍 Atención local
+</a>
+
+<a href="#">
+🕐 Lun - Sáb: 8:00 - 18:00
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<span>
+© 2026 ReparaYa. Todos los derechos reservados.
+</span>
+
+<span>
+Maqueta académica · Servicios técnicos para el hogar
+</span>
+
+</div>
+
+</div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+class="modal"
+id="serviceModal">
+
+<div class="modal-box">
+
+<button
+class="modal-close"
+onclick="cerrarModal()">
 
 ×
 </button>
 
 
 <h2>
-Únete como técnico
+Solicitar servicio
 </h2>
 
-<p class="modal-description">
-
-Esta es una simulación del registro
-de técnicos para la maqueta.
-
+<p>
+Cuéntanos qué necesitas y comenzaremos
+a buscar una solución.
 </p>
 
 
 <form
-onsubmit="registrarTecnico(event)">
+onsubmit="enviarModal(event)">
 
 
 <div class="form-group">
@@ -2818,10 +3779,36 @@ placeholder="Tu nombre">
 <div class="form-group">
 
 <label>
-Especialidad
+Teléfono
+</label>
+
+<input
+required
+type="tel"
+placeholder="300 000 0000">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Tipo de servicio
 </label>
 
 <select required>
+
+<option value="">
+Selecciona
+</option>
+
+<option>
+Electrodomésticos
+</option>
+
+<option>
+Tecnología
+</option>
 
 <option>
 Electricidad
@@ -2832,19 +3819,15 @@ Plomería
 </option>
 
 <option>
-Celulares
-</option>
-
-<option>
-Computadores
-</option>
-
-<option>
-Electrodomésticos
+Instalación
 </option>
 
 <option>
 Mantenimiento
+</option>
+
+<option>
+Otro
 </option>
 
 </select>
@@ -2855,48 +3838,30 @@ Mantenimiento
 <div class="form-group">
 
 <label>
-Zona de trabajo
+Descripción
 </label>
 
-<select required>
-
-<option>
-Centro
-</option>
-
-<option>
-El Carmen
-</option>
-
-<option>
-San Agustín
-</option>
-
-<option>
-Las Delicias
-</option>
-
-</select>
+<textarea
+required
+placeholder="Describe brevemente el problema..."></textarea>
 
 </div>
 
 
 <button
-class="btn btn-blue"
+class="btn btn-orange"
 style="width:100%;">
 
-Registrarme
+Enviar solicitud
 
 </button>
 
 
 <div
-class="success"
-id="techSuccess">
+class="form-success"
+id="modalSuccess">
 
-✓ Registro realizado.
-Gracias por querer formar parte
-de ReparaYa.
+✓ Solicitud enviada correctamente.
 
 </div>
 
@@ -2909,558 +3874,249 @@ de ReparaYa.
 
 
 
-<!-- =====================================================
-     ETIQUETA DE MAQUETA
-===================================================== -->
-
-<div class="demo-label">
-
-MAQUETA ACADÉMICA · FONSECA
-
-</div>
-
-
-
-<!-- =====================================================
-     JAVASCRIPT
-===================================================== -->
-
 <script>
 
+/* =========================================================
+   MOBILE MENU
+========================================================= */
 
-/* =====================================================
-   TECNICOS
-===================================================== */
+function toggleMobileMenu(){
 
-const tecnicos = [
+    const nav =
+        document.querySelector(".nav-links");
 
-{
+    const current =
+        getComputedStyle(nav).display;
 
-nombre:"Manuel Brito",
+    if(current === "none"){
 
-servicio:"Electricidad",
+        nav.style.display = "flex";
 
-especialidad:"Instalaciones eléctricas",
+        nav.style.position = "absolute";
 
-zona:"Centro",
+        nav.style.top = "76px";
 
-rating:"4.9",
+        nav.style.left = "0";
 
-resenas:38,
+        nav.style.right = "0";
 
-precio:"Desde $40.000"
+        nav.style.padding = "20px";
 
-},
+        nav.style.background = "#fff";
 
-{
+        nav.style.flexDirection = "column";
 
-nombre:"Daiver Godoi",
+        nav.style.alignItems = "flex-start";
 
-servicio:"Plomería",
+        nav.style.borderBottom =
+            "1px solid #E4EAF0";
 
-especialidad:"Fugas y tuberías",
+    }else{
 
-zona:"El Carmen",
+        nav.style.display = "";
 
-rating:"4.8",
-
-resenas:29,
-
-precio:"Desde $35.000"
-
-},
-
-{
-
-nombre:"Rouse Rodríguez",
-
-servicio:"Celulares",
-
-especialidad:"Pantallas y baterías",
-
-zona:"San Agustín",
-
-rating:"4.9",
-
-resenas:42,
-
-precio:"Desde $30.000"
-
-},
-
-{
-
-nombre:"Jhossue Sanjuan",
-
-servicio:"Computadores",
-
-especialidad:"Mantenimiento y software",
-
-zona:"Las Delicias",
-
-rating:"4.8",
-
-resenas:31,
-
-precio:"Desde $45.000"
-
-}
-
-];
-
-
-
-/* =====================================================
-   MOSTRAR TECNICOS
-===================================================== */
-
-function mostrarTecnicos(lista=tecnicos){
-
-const contenedor =
-document.getElementById("technicians");
-
-
-if(lista.length===0){
-
-contenedor.innerHTML=`
-
-<div style="
-grid-column:1/-1;
-background:white;
-padding:30px;
-border-radius:20px;
-text-align:center;
-color:#64748B;">
-
-😕 No encontramos técnicos
-con esos criterios.
-
-<br><br>
-
-Prueba otra búsqueda.
-
-</div>
-
-`;
-
-return;
+    }
 
 }
 
 
-contenedor.innerHTML="";
-
-
-lista.forEach(tecnico=>{
-
-
-const iniciales =
-tecnico.nombre
-.split(" ")
-.map(nombre=>nombre[0])
-.slice(0,2)
-.join("");
-
-
-const tarjeta=document.createElement("div");
-
-tarjeta.className="technician";
-
-
-tarjeta.innerHTML=`
-
-<div class="tech-header">
-
-<div class="avatar">
-${iniciales}
-</div>
-
-<div>
-
-<h3>
-${tecnico.nombre}
-</h3>
-
-<div class="verified">
-✓ Técnico verificado
-</div>
-
-</div>
-
-</div>
-
-
-<span class="tech-tag">
-${tecnico.servicio}
-</span>
-
-<span class="tech-tag">
-📍 ${tecnico.zona}
-</span>
-
-
-<p class="tech-info">
-
-🛠️ ${tecnico.especialidad}
-
-</p>
-
-
-<p class="tech-info">
-
-📍 Atención a domicilio
-
-</p>
-
-
-<div class="stars">
-
-★ ${tecnico.rating}
-
-<span style="
-color:#94A3B8;
-font-size:11px;">
-
-(${tecnico.resenas} reseñas)
-
-</span>
-
-</div>
-
-
-<div class="tech-bottom">
-
-<span class="price">
-
-${tecnico.precio}
-
-</span>
-
-
-<button
-class="btn btn-yellow"
-onclick="solicitarTecnico('${tecnico.nombre}','${tecnico.servicio}')">
-
-Solicitar
-
-</button>
-
-</div>
-
-`;
-
-contenedor.appendChild(tarjeta);
-
-});
-
-}
-
-
-
-/* =====================================================
-   FILTRAR
-===================================================== */
-
-function filtrarTecnicos(){
-
-const servicio=
-document
-.getElementById("serviceFilter")
-.value
-.toLowerCase();
-
-
-const zona=
-document
-.getElementById("zoneFilter")
-.value
-.toLowerCase();
-
-
-const nombre=
-document
-.getElementById("nameFilter")
-.value
-.toLowerCase();
-
-
-const resultado=
-tecnicos.filter(tecnico=>{
-
-const coincideServicio=
-!servicio ||
-tecnico.servicio
-.toLowerCase()
-.includes(servicio);
-
-
-const coincideZona=
-!zona ||
-tecnico.zona
-.toLowerCase()
-.includes(zona);
-
-
-const coincideNombre=
-!nombre ||
-
-(
-tecnico.nombre+
-" "+
-tecnico.especialidad+
-" "+
-tecnico.servicio
-)
-.toLowerCase()
-.includes(nombre);
-
-
-return(
-coincideServicio &&
-coincideZona &&
-coincideNombre
-);
-
-});
-
-
-mostrarTecnicos(resultado);
-
-}
-
-
-
-/* =====================================================
-   SELECCIONAR SERVICIO
-===================================================== */
-
-function seleccionarServicio(servicio){
-
-const select=
-document.getElementById("serviceFilter");
-
-
-for(let option of select.options){
-
-if(option.value===servicio){
-
-select.value=servicio;
-
-break;
-
-}
-
-}
-
-
-document
-.getElementById("tecnicos")
-.scrollIntoView({
-behavior:"smooth"
-});
-
-
-setTimeout(
-filtrarTecnicos,
-300
-);
-
-}
-
-
-
-/* =====================================================
-   BUSQUEDA HERO
-===================================================== */
-
-function buscarHero(){
-
-const texto=
-document
-.getElementById("heroSearch")
-.value
-.toLowerCase();
-
-
-document
-.getElementById("nameFilter")
-.value=texto;
-
-
-document
-.getElementById("tecnicos")
-.scrollIntoView({
-behavior:"smooth"
-});
-
-
-setTimeout(
-filtrarTecnicos,
-300
-);
-
-}
-
-
-
-/* =====================================================
-   ABRIR MODAL
-===================================================== */
+/* =========================================================
+   MODAL
+========================================================= */
 
 function abrirModal(){
 
-document
-.getElementById("modalSolicitud")
-.classList
-.add("active");
+    document
+        .getElementById("serviceModal")
+        .classList
+        .add("active");
+
+    document.body.classList.add("modal-open");
 
 }
 
-
-
-/* =====================================================
-   CERRAR MODAL
-===================================================== */
 
 function cerrarModal(){
 
-document
-.getElementById("modalSolicitud")
-.classList
-.remove("active");
+    document
+        .getElementById("serviceModal")
+        .classList
+        .remove("active");
+
+    document.body.classList.remove("modal-open");
 
 }
 
 
+/* =========================================================
+   FORMULARIO PRINCIPAL
+========================================================= */
 
-/* =====================================================
-   SOLICITAR TECNICO
-===================================================== */
+function enviarFormulario(event){
 
-function solicitarTecnico(
-nombre,
-servicio
-){
+    event.preventDefault();
 
-document
-.getElementById("requestService")
-.value=servicio;
+    const success =
+        document.getElementById("formSuccess");
 
+    success.style.display = "block";
 
-document
-.getElementById("problem")
-.value=
-"Quiero solicitar el servicio con "+
-nombre+".";
-
-
-abrirModal();
+    event.target.reset();
 
 }
 
 
+/* =========================================================
+   FORMULARIO MODAL
+========================================================= */
 
-/* =====================================================
-   ENVIAR SOLICITUD
-===================================================== */
+function enviarModal(event){
 
-function enviarSolicitud(event){
+    event.preventDefault();
 
-event.preventDefault();
+    const success =
+        document.getElementById("modalSuccess");
+
+    success.style.display = "block";
+
+    event.target.reset();
+
+    setTimeout(function(){
+
+        cerrarModal();
+
+        success.style.display = "none";
+
+    },2200);
+
+}
 
 
-const mensaje=
-document.getElementById(
-"successMessage"
+/* =========================================================
+   CERRAR MODAL HACIENDO CLICK AFUERA
+========================================================= */
+
+document
+    .getElementById("serviceModal")
+    .addEventListener(
+        "click",
+        function(event){
+
+            if(
+                event.target ===
+                this
+            ){
+
+                cerrarModal();
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   ESCAPE
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            cerrarModal();
+
+        }
+
+    }
 );
 
 
-mensaje.style.display="block";
-
-
-setTimeout(()=>{
-
-document
-.getElementById("requestForm")
-.reset();
-
-},100);
-
-}
-
-
-
-/* =====================================================
-   TECNICO MODAL
-===================================================== */
-
-function abrirTecnico(){
-
-document
-.getElementById("modalTecnico")
-.classList
-.add("active");
-
-}
-
-
-function cerrarTecnico(){
-
-document
-.getElementById("modalTecnico")
-.classList
-.remove("active");
-
-}
-
-
-function registrarTecnico(event){
-
-event.preventDefault();
-
-
-document
-.getElementById("techSuccess")
-.style
-.display="block";
-
-}
-
-
-
-/* =====================================================
-   CERRAR MODALES
-===================================================== */
+/* =========================================================
+   SCROLL NAVBAR
+========================================================= */
 
 window.addEventListener(
-"click",
-function(event){
+    "scroll",
+    function(){
 
-if(
-event.target.classList
-.contains("modal")
-){
+        const navbar =
+            document.querySelector(".navbar");
 
-event.target
-.classList
-.remove("active");
+        if(window.scrollY > 30){
 
-}
+            navbar.style.boxShadow =
+                "0 5px 25px rgba(16,42,67,.07)";
 
-});
+        }else{
+
+            navbar.style.boxShadow =
+                "none";
+
+        }
+
+    }
+);
 
 
+/* =========================================================
+   ANIMACIONES AL ENTRAR
+========================================================= */
 
-/* =====================================================
-   CARGAR TECNICOS
-===================================================== */
+const observer =
+    new IntersectionObserver(
+        function(entries){
 
-mostrarTecnicos();
+            entries.forEach(
+                function(entry){
 
+                    if(entry.isIntersecting){
+
+                        entry.target.style.opacity = "1";
+
+                        entry.target.style.transform =
+                            "translateY(0)";
+
+                        observer.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+const animatedElements =
+    document.querySelectorAll(
+        ".service-card, .why-card, .process-step, .tech-card, .testimonial"
+    );
+
+
+animatedElements.forEach(
+    function(element){
+
+        element.style.opacity = "0";
+
+        element.style.transform =
+            "translateY(18px)";
+
+        element.style.transition =
+            "opacity .6s ease, transform .6s ease";
+
+        observer.observe(element);
+
+    }
+);
 
 </script>
 
-
 </body>
-
 </html>
