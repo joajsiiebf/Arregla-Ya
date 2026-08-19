@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Soluciona | Servicios Técnicos Integrales</title>
+    <title>Soluciona Ya | Todo para tu hogar, en un solo lugar</title>
 
     <meta name="description"
-          content="Soluciones técnicas para tu hogar: tecnología, electrodomésticos, electricidad, plomería, instalaciones y mantenimiento.">
+          content="Soluciona Ya - Servicios técnicos integrales para tu hogar. Tecnología, electrodomésticos, electricidad, plomería, instalaciones y mantenimiento.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
           rel="stylesheet">
 
     <style>
@@ -25,25 +25,26 @@
             --blue-dark: #102A43;
             --blue: #1677FF;
             --blue-light: #EAF3FF;
+
             --orange: #FF8A00;
-            --orange-light: #FFF1DE;
+            --orange-light: #FFF2E2;
 
             --gray-bg: #F5F7FA;
-            --gray: #607080;
+            --gray: #64748B;
             --gray-dark: #263238;
 
             --white: #FFFFFF;
-            --border: #E4EAF0;
+            --border: #E5EAF0;
 
-            --shadow-sm: 0 5px 20px rgba(16, 42, 67, 0.07);
-            --shadow: 0 15px 45px rgba(16, 42, 67, 0.10);
-            --shadow-lg: 0 25px 70px rgba(16, 42, 67, 0.15);
+            --shadow-sm: 0 8px 25px rgba(16, 42, 67, 0.06);
+            --shadow: 0 18px 50px rgba(16, 42, 67, 0.10);
+            --shadow-hover: 0 25px 65px rgba(16, 42, 67, 0.15);
 
             --radius-sm: 12px;
             --radius: 20px;
             --radius-lg: 30px;
 
-            --transition: 0.3s ease;
+            --container: 1180px;
         }
 
 
@@ -63,36 +64,31 @@
 
         body {
             font-family: "Inter", sans-serif;
-            background: var(--white);
             color: var(--gray-dark);
+            background: var(--white);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        body.menu-open {
-            overflow: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
+        img {
+            max-width: 100%;
+            display: block;
         }
 
         button,
         input,
         textarea,
         select {
-            font: inherit;
+            font-family: inherit;
         }
 
-        button {
-            border: none;
-            cursor: pointer;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        img {
-            max-width: 100%;
-            display: block;
+        ul {
+            list-style: none;
         }
 
 
@@ -101,129 +97,73 @@
         ========================================================= */
 
         .container {
-            width: min(1160px, calc(100% - 40px));
-            margin: 0 auto;
+            width: min(var(--container), calc(100% - 40px));
+            margin: auto;
         }
 
         .section {
-            padding: 110px 0;
+            padding: 100px 0;
         }
 
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            color: var(--blue);
-            background: var(--blue-light);
-
-            padding: 8px 14px;
-            border-radius: 999px;
-
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-
-            margin-bottom: 18px;
-        }
-
-        .section-label::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--orange);
-        }
-
-        .section-heading {
-            max-width: 700px;
-            margin-bottom: 55px;
-        }
-
-        .section-heading.center {
-            margin-left: auto;
-            margin-right: auto;
+        .section-header {
+            max-width: 680px;
+            margin: 0 auto 55px;
             text-align: center;
         }
 
-        .section-heading h2 {
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--blue-light);
+            color: var(--blue);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 16px;
+        }
+
+        .section-tag::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: var(--orange);
+            border-radius: 50%;
+        }
+
+        .section-title {
             font-family: "Manrope", sans-serif;
-            font-size: clamp(32px, 5vw, 52px);
-            line-height: 1.1;
             color: var(--blue-dark);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            line-height: 1.12;
             letter-spacing: -0.04em;
             margin-bottom: 18px;
         }
 
-        .section-heading p {
+        .section-description {
             color: var(--gray);
-            font-size: 17px;
-            max-width: 650px;
-        }
-
-        .section-heading.center p {
-            margin: auto;
+            font-size: 16px;
         }
 
 
         /* =========================================================
-           BOTONES
+           SCROLLBAR
         ========================================================= */
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-
-            min-height: 52px;
-            padding: 0 23px;
-
-            border-radius: 12px;
-
-            font-weight: 800;
-            font-size: 14px;
-
-            transition:
-                transform var(--transition),
-                box-shadow var(--transition),
-                background var(--transition);
+        ::-webkit-scrollbar {
+            width: 9px;
         }
 
-        .btn-primary {
-            color: var(--white);
-            background: var(--orange);
-            box-shadow: 0 10px 25px rgba(255, 138, 0, 0.24);
+        ::-webkit-scrollbar-track {
+            background: #edf1f5;
         }
 
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 32px rgba(255, 138, 0, 0.30);
-        }
-
-        .btn-secondary {
-            background: var(--white);
-            color: var(--blue-dark);
-            border: 1px solid var(--border);
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-3px);
-            border-color: var(--blue);
-            color: var(--blue);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .btn-blue {
+        ::-webkit-scrollbar-thumb {
             background: var(--blue);
-            color: white;
-            box-shadow: 0 10px 25px rgba(22, 119, 255, .2);
-        }
-
-        .btn-blue:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 35px rgba(22, 119, 255, .27);
+            border-radius: 20px;
         }
 
 
@@ -235,104 +175,81 @@
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-
-            height: 76px;
-
-            display: flex;
-            align-items: center;
-
+            width: 100%;
             z-index: 1000;
-
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255,255,255,.92);
             backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-
-            border-bottom: 1px solid rgba(228, 234, 240, .7);
-
+            border-bottom: 1px solid rgba(229,234,240,.8);
             transition: .3s ease;
         }
 
         .navbar.scrolled {
-            box-shadow: 0 8px 30px rgba(16, 42, 67, .08);
+            box-shadow: var(--shadow-sm);
         }
 
         .nav-container {
-            width: min(1160px, calc(100% - 40px));
-            margin: auto;
-
+            height: 78px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 30px;
         }
+
+        /* LOGO */
 
         .logo {
             display: flex;
             align-items: center;
             gap: 11px;
-        }
-
-        .logo-symbol {
-            width: 42px;
-            height: 42px;
-
-            display: grid;
-            place-items: center;
-
-            color: white;
-            background: var(--blue-dark);
-
-            border-radius: 12px;
-
-            box-shadow: 0 8px 20px rgba(16, 42, 67, .16);
-        }
-
-        .logo-symbol svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        .logo-text {
             font-family: "Manrope", sans-serif;
             font-weight: 800;
-            font-size: 20px;
+            font-size: 22px;
             color: var(--blue-dark);
-            letter-spacing: -0.03em;
         }
 
-        .logo-text span {
+        .logo-icon {
+            position: relative;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--blue);
+            border-radius: 13px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(22,119,255,.28);
+        }
+
+        .logo-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .logo span {
             color: var(--blue);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 32px;
         }
 
         .nav-links a {
-            font-size: 14px;
-            font-weight: 700;
-            color: #526575;
-
             position: relative;
-            transition: color var(--transition);
+            font-size: 14px;
+            font-weight: 600;
+            color: #4d6073;
+            transition: .25s ease;
         }
 
         .nav-links a::after {
             content: "";
-
             position: absolute;
             left: 0;
-            bottom: -7px;
-
+            bottom: -8px;
             width: 0;
             height: 2px;
-
             background: var(--orange);
-
-            transition: width var(--transition);
+            transition: .25s ease;
         }
 
         .nav-links a:hover {
@@ -343,26 +260,32 @@
             width: 100%;
         }
 
-        .menu-toggle {
-            display: none;
-
-            width: 44px;
-            height: 44px;
-
-            background: var(--gray-bg);
-            border-radius: 12px;
-
+        .nav-button {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 5px;
+            gap: 8px;
+            background: var(--orange);
+            color: white;
+            padding: 12px 19px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(255,138,0,.22);
+            transition: .25s ease;
         }
 
-        .menu-toggle span {
-            width: 20px;
-            height: 2px;
-            background: var(--blue-dark);
-            transition: .3s;
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255,138,0,.3);
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 27px;
+            cursor: pointer;
+            color: var(--blue-dark);
         }
 
 
@@ -371,94 +294,82 @@
         ========================================================= */
 
         .hero {
-            position: relative;
             min-height: 760px;
-
-            display: flex;
-            align-items: center;
-
-            padding-top: 76px;
-
-            overflow: hidden;
-
+            padding-top: 78px;
             background:
-                radial-gradient(circle at 85% 35%, rgba(22, 119, 255, .10), transparent 32%),
-                radial-gradient(circle at 10% 85%, rgba(255, 138, 0, .07), transparent 30%),
-                var(--white);
+                radial-gradient(circle at 75% 25%, rgba(22,119,255,.12), transparent 30%),
+                radial-gradient(circle at 15% 80%, rgba(255,138,0,.07), transparent 30%),
+                #f8fbff;
+            position: relative;
+            overflow: hidden;
         }
 
         .hero::before {
             content: "";
-
             position: absolute;
-
-            width: 500px;
-            height: 500px;
-
-            border: 1px solid rgba(22, 119, 255, .08);
-
+            width: 450px;
+            height: 450px;
             border-radius: 50%;
+            border: 1px solid rgba(22,119,255,.08);
+            right: -120px;
+            top: 100px;
+        }
 
-            right: -200px;
-            top: 120px;
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            border: 1px solid rgba(22,119,255,.05);
+            right: -220px;
+            top: 0;
         }
 
         .hero-grid {
+            min-height: 680px;
             display: grid;
             grid-template-columns: 1.05fr .95fr;
             align-items: center;
-            gap: 70px;
-
+            gap: 60px;
             position: relative;
             z-index: 2;
         }
 
         .hero-content {
-            animation: heroText .9s ease both;
+            animation: heroLeft .8s ease both;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-
-            padding: 8px 13px;
-
-            background: var(--gray-bg);
+            background: white;
             border: 1px solid var(--border);
-
+            padding: 9px 14px;
             border-radius: 999px;
-
-            font-size: 12px;
-            font-weight: 800;
-
+            font-size: 13px;
+            font-weight: 700;
             color: var(--blue-dark);
-
-            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 23px;
         }
 
-        .hero-badge i {
-            width: 8px;
-            height: 8px;
-
-            background: #31C48D;
+        .status-dot {
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-
-            box-shadow: 0 0 0 5px rgba(49,196,141,.10);
+            background: #26c281;
+            box-shadow: 0 0 0 5px rgba(38,194,129,.1);
         }
 
         .hero h1 {
             font-family: "Manrope", sans-serif;
-
-            font-size: clamp(43px, 6vw, 72px);
-            line-height: .98;
-
-            letter-spacing: -0.055em;
-
             color: var(--blue-dark);
-
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.02;
+            letter-spacing: -.06em;
             max-width: 730px;
-
             margin-bottom: 25px;
         }
 
@@ -467,53 +378,81 @@
         }
 
         .hero-description {
-            color: var(--gray);
-
-            max-width: 620px;
-
+            max-width: 630px;
             font-size: 18px;
-
+            color: #607286;
             margin-bottom: 32px;
         }
 
-        .hero-actions {
+        .hero-buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 13px;
         }
 
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 15px 22px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            border: 0;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: white;
+            box-shadow: 0 12px 28px rgba(255,138,0,.23);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 35px rgba(255,138,0,.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--blue-dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            transform: translateY(-3px);
+        }
+
         .hero-trust {
             display: flex;
             align-items: center;
-            gap: 13px;
-
-            margin-top: 30px;
+            gap: 15px;
+            margin-top: 34px;
         }
 
-        .trust-avatars {
+        .avatar-stack {
             display: flex;
         }
 
-        .trust-avatar {
-            width: 34px;
-            height: 34px;
-
-            margin-left: -7px;
-
+        .mini-avatar {
+            width: 35px;
+            height: 35px;
+            margin-left: -8px;
+            border: 3px solid #f8fbff;
+            border-radius: 50%;
             display: grid;
             place-items: center;
-
-            border: 2px solid white;
-            border-radius: 50%;
-
-            background: var(--blue-light);
-
+            color: white;
             font-size: 11px;
             font-weight: 800;
-            color: var(--blue);
+            background: var(--blue-dark);
         }
 
-        .trust-avatar:first-child {
+        .mini-avatar:first-child {
             margin-left: 0;
         }
 
@@ -524,314 +463,329 @@
 
         .trust-text strong {
             color: var(--blue-dark);
+            display: block;
+            font-size: 13px;
         }
 
 
-        /* =========================================================
-           MASCOTA
-        ========================================================= */
+        /* HERO VISUAL */
 
         .hero-visual {
-            min-height: 530px;
-
             position: relative;
-
+            min-height: 530px;
             display: flex;
             align-items: center;
             justify-content: center;
-
-            animation: heroVisual 1s .15s ease both;
+            animation: heroRight .9s ease both;
         }
 
-        .tech-circle {
+        .hero-circle {
             width: 410px;
             height: 410px;
-
             border-radius: 50%;
-
-            background:
-                radial-gradient(circle at 35% 30%, #ffffff, #EAF3FF);
-
-            border: 1px solid #DCEAFF;
-
-            box-shadow:
-                inset 0 0 50px rgba(22,119,255,.06),
-                0 30px 80px rgba(16,42,67,.10);
-
+            background: linear-gradient(145deg, #e9f3ff, #ffffff);
+            border: 1px solid #dbe9f8;
+            box-shadow: 0 30px 70px rgba(16,42,67,.10);
             position: relative;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .tech-circle::before {
-            content: "";
+        /* CASA */
 
+        .house {
             position: absolute;
-
-            inset: 24px;
-
-            border-radius: 50%;
-
-            border: 1px dashed rgba(22,119,255,.22);
-
-            animation: rotate 35s linear infinite;
-        }
-
-        .tool-float {
-            position: absolute;
-
-            width: 55px;
-            height: 55px;
-
-            display: grid;
-            place-items: center;
-
-            border-radius: 16px;
-
+            width: 210px;
+            height: 165px;
+            left: 50%;
+            top: 48%;
+            transform: translate(-50%,-50%);
             background: white;
-
-            color: var(--blue);
-
-            box-shadow: var(--shadow);
-
-            animation: floating 4s ease-in-out infinite;
+            border-radius: 12px;
+            border: 6px solid var(--blue-dark);
+            box-shadow: 0 15px 35px rgba(16,42,67,.13);
         }
 
-        .tool-float svg {
-            width: 26px;
-            height: 26px;
+        .house-roof {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            left: 20px;
+            top: -90px;
+            transform: rotate(45deg);
+            background: white;
+            border-left: 6px solid var(--blue-dark);
+            border-top: 6px solid var(--blue-dark);
+            border-radius: 10px 0 0 0;
         }
 
-        .tool-1 {
-            top: 30px;
-            left: 30px;
-            animation-delay: .2s;
+        .house-door {
+            position: absolute;
+            width: 40px;
+            height: 72px;
+            bottom: 0;
+            left: 78px;
+            background: var(--blue);
+            border-radius: 7px 7px 0 0;
         }
 
-        .tool-2 {
-            right: 20px;
-            top: 90px;
-            color: var(--orange);
-            animation-delay: .8s;
+        .house-window {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border: 4px solid var(--blue-dark);
+            border-radius: 5px;
+            top: 36px;
+            background: var(--blue-light);
         }
 
-        .tool-3 {
-            left: 10px;
-            bottom: 80px;
-            animation-delay: 1.2s;
+        .window-left {
+            left: 24px;
         }
 
-        .tool-4 {
-            right: 50px;
-            bottom: 40px;
-            color: var(--orange);
-            animation-delay: 1.8s;
+        .window-right {
+            right: 24px;
         }
 
-        .mascot {
-            width: 240px;
-            position: relative;
-            z-index: 3;
+        /* RAYO */
+
+        .lightning {
+            position: absolute;
+            width: 80px;
+            height: 110px;
+            right: 62px;
+            top: 55px;
+            z-index: 5;
+            filter: drop-shadow(0 10px 12px rgba(255,138,0,.25));
         }
 
-        .mascot-head {
+        .lightning svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* HERRAMIENTA */
+
+        .tool {
+            position: absolute;
+            left: 55px;
+            bottom: 55px;
             width: 120px;
-            height: 125px;
+            height: 60px;
+            transform: rotate(-25deg);
+            z-index: 5;
+        }
 
-            margin: auto;
+        .tool-head {
+            position: absolute;
+            width: 55px;
+            height: 27px;
+            border: 8px solid var(--blue-dark);
+            border-radius: 20px 20px 5px 5px;
+            top: 0;
+            left: 0;
+        }
 
-            background: #F3B27A;
+        .tool-handle {
+            position: absolute;
+            width: 75px;
+            height: 14px;
+            background: var(--orange);
+            border-radius: 10px;
+            left: 38px;
+            top: 12px;
+        }
 
-            border: 5px solid var(--blue-dark);
+        /* MASCOTA */
 
-            border-radius: 44% 44% 48% 48%;
+        .technician {
+            position: absolute;
+            width: 135px;
+            height: 180px;
+            right: -5px;
+            bottom: -15px;
+            z-index: 7;
+            animation: float 4s ease-in-out infinite;
+        }
 
-            position: relative;
+        .tech-head {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            left: 32px;
+            top: 20px;
+            border-radius: 50%;
+            background: #F4B98D;
+            border: 4px solid var(--blue-dark);
+        }
+
+        .tech-hair {
+            position: absolute;
+            width: 63px;
+            height: 28px;
+            left: 4px;
+            top: -5px;
+            background: var(--blue-dark);
+            border-radius: 35px 35px 10px 10px;
+        }
+
+        .tech-eye {
+            position: absolute;
+            width: 6px;
+            height: 8px;
+            background: var(--blue-dark);
+            border-radius: 50%;
+            top: 32px;
+        }
+
+        .eye-one {
+            left: 19px;
+        }
+
+        .eye-two {
+            right: 19px;
+        }
+
+        .tech-smile {
+            position: absolute;
+            width: 27px;
+            height: 13px;
+            border-bottom: 3px solid var(--blue-dark);
+            border-radius: 0 0 20px 20px;
+            left: 18px;
+            top: 45px;
         }
 
         .helmet {
             position: absolute;
-
-            width: 135px;
-            height: 45px;
-
-            left: -12px;
-            top: -22px;
-
+            width: 85px;
+            height: 28px;
+            left: 25px;
+            top: 7px;
+            border-radius: 40px 40px 8px 8px;
             background: var(--orange);
-
-            border: 5px solid var(--blue-dark);
-
-            border-radius: 70px 70px 25px 25px;
-
-            z-index: 2;
+            border: 4px solid var(--blue-dark);
+            z-index: 3;
         }
 
-        .helmet::after {
-            content: "";
-
+        .tech-body {
             position: absolute;
-
-            width: 30px;
-            height: 7px;
-
-            background: white;
-
-            opacity: .8;
-
-            border-radius: 20px;
-
-            left: 47px;
-            top: 11px;
-        }
-
-        .eye {
-            position: absolute;
-
-            width: 10px;
-            height: 13px;
-
-            background: var(--blue-dark);
-
-            border-radius: 50%;
-
-            top: 52px;
-        }
-
-        .eye.left {
-            left: 31px;
-        }
-
-        .eye.right {
-            right: 31px;
-        }
-
-        .smile {
-            position: absolute;
-
-            width: 34px;
-            height: 16px;
-
-            border-bottom: 3px solid var(--blue-dark);
-
-            border-radius: 0 0 30px 30px;
-
-            bottom: 26px;
-            left: 38px;
-        }
-
-        .mascot-body {
-            width: 155px;
-            height: 175px;
-
-            margin: -3px auto 0;
-
-            background: white;
-
-            border: 5px solid var(--blue-dark);
-
-            border-radius: 35px 35px 20px 20px;
-
-            position: relative;
-        }
-
-        .mascot-shirt {
-            position: absolute;
-
-            left: 0;
-            right: 0;
-            top: 0;
-
-            height: 50px;
-
+            width: 88px;
+            height: 85px;
+            left: 24px;
+            top: 88px;
+            border-radius: 22px 22px 10px 10px;
             background: var(--blue);
-
-            border-radius: 28px 28px 0 0;
+            border: 4px solid var(--blue-dark);
         }
 
-        .mascot-shirt::after {
-            content: "S";
-
+        .tech-body::after {
+            content: "SY";
             position: absolute;
-
-            left: 50%;
-            top: 10px;
-
-            transform: translateX(-50%);
-
             color: white;
-
+            font-size: 16px;
             font-weight: 900;
-            font-size: 18px;
+            left: 27px;
+            top: 28px;
+        }
+
+        .tech-arm {
+            position: absolute;
+            width: 55px;
+            height: 18px;
+            border-radius: 20px;
+            background: #F4B98D;
+            border: 4px solid var(--blue-dark);
+            z-index: 4;
+        }
+
+        .arm-left {
+            left: 0;
+            top: 105px;
+            transform: rotate(25deg);
+        }
+
+        .arm-right {
+            right: 0;
+            top: 112px;
+            transform: rotate(-25deg);
         }
 
         .toolbox {
             position: absolute;
-
-            width: 80px;
-            height: 52px;
-
+            width: 70px;
+            height: 45px;
             background: var(--orange);
-
-            border: 5px solid var(--blue-dark);
-
-            border-radius: 10px;
-
-            bottom: 18px;
-            right: -38px;
+            border: 4px solid var(--blue-dark);
+            border-radius: 8px;
+            left: -10px;
+            bottom: 0;
         }
 
         .toolbox::before {
             content: "";
-
             position: absolute;
-
             width: 30px;
-            height: 10px;
-
-            border: 5px solid var(--blue-dark);
-            border-bottom: none;
-
+            height: 12px;
+            border: 4px solid var(--blue-dark);
+            border-bottom: 0;
             border-radius: 10px 10px 0 0;
-
-            left: 20px;
+            left: 16px;
             top: -15px;
         }
 
-        .wrench {
+
+        /* FLOATING CARDS */
+
+        .floating-card {
             position: absolute;
-
-            width: 80px;
-            height: 10px;
-
-            background: var(--gray-dark);
-
-            border-radius: 20px;
-
-            transform: rotate(-38deg);
-
-            bottom: 42px;
-            left: -52px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
         }
 
-        .wrench::before {
-            content: "";
+        .floating-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: var(--blue-light);
+            color: var(--blue);
+            border-radius: 10px;
+            font-size: 18px;
+        }
 
-            position: absolute;
+        .floating-card strong {
+            display: block;
+            font-size: 12px;
+            color: var(--blue-dark);
+        }
 
-            width: 25px;
-            height: 25px;
+        .floating-card span {
+            font-size: 10px;
+            color: var(--gray);
+        }
 
-            border: 8px solid var(--gray-dark);
+        .floating-one {
+            left: 0;
+            top: 90px;
+        }
 
-            border-left-color: transparent;
+        .floating-two {
+            right: -15px;
+            top: 190px;
+            animation-delay: 1s;
+        }
 
-            border-radius: 50%;
-
-            right: -6px;
-            top: -8px;
+        .floating-three {
+            left: 10px;
+            bottom: 45px;
+            animation-delay: 2s;
         }
 
 
@@ -842,8 +796,7 @@
         .stats {
             background: var(--blue-dark);
             color: white;
-
-            padding: 25px 0;
+            padding: 28px 0;
         }
 
         .stats-grid {
@@ -853,23 +806,17 @@
 
         .stat {
             text-align: center;
-
-            padding: 15px 20px;
-
             border-right: 1px solid rgba(255,255,255,.12);
         }
 
         .stat:last-child {
-            border-right: none;
+            border: 0;
         }
 
         .stat strong {
+            font-family: "Manrope";
             display: block;
-
-            font-family: "Manrope", sans-serif;
-
-            font-size: 28px;
-            margin-bottom: 2px;
+            font-size: 27px;
         }
 
         .stat span {
@@ -883,7 +830,7 @@
         ========================================================= */
 
         .services {
-            background: var(--gray-bg);
+            background: white;
         }
 
         .services-grid {
@@ -893,448 +840,294 @@
         }
 
         .service-card {
-            background: white;
-
-            border: 1px solid var(--border);
-
-            border-radius: var(--radius);
-
-            padding: 28px;
-
             position: relative;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: white;
+            transition: .35s ease;
             overflow: hidden;
-
-            transition:
-                transform var(--transition),
-                box-shadow var(--transition),
-                border-color var(--transition);
         }
 
         .service-card::after {
             content: "";
-
             position: absolute;
-
-            width: 130px;
-            height: 130px;
-
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
-
             background: var(--blue-light);
-
-            right: -65px;
-            bottom: -65px;
-
-            transition: transform .5s ease;
+            right: -45px;
+            bottom: -45px;
+            transition: .35s ease;
         }
 
         .service-card:hover {
-            transform: translateY(-7px);
-            border-color: #CFE1F7;
-            box-shadow: var(--shadow);
+            transform: translateY(-8px);
+            border-color: rgba(22,119,255,.2);
+            box-shadow: var(--shadow-hover);
         }
 
         .service-card:hover::after {
-            transform: scale(1.5);
+            transform: scale(1.4);
         }
 
         .service-icon {
             width: 56px;
             height: 56px;
-
             display: grid;
             place-items: center;
-
+            border-radius: 15px;
             background: var(--blue-light);
             color: var(--blue);
-
-            border-radius: 15px;
-
+            font-size: 25px;
             margin-bottom: 23px;
-
-            position: relative;
-            z-index: 2;
-
-            transition: .3s;
+            transition: .3s ease;
         }
 
         .service-card:hover .service-icon {
             background: var(--blue);
             color: white;
-            transform: rotate(-5deg);
-        }
-
-        .service-icon svg {
-            width: 26px;
-            height: 26px;
+            transform: rotate(-5deg) scale(1.05);
         }
 
         .service-card h3 {
-            font-family: "Manrope", sans-serif;
-
-            font-size: 19px;
             color: var(--blue-dark);
-
-            margin-bottom: 10px;
-
-            position: relative;
-            z-index: 2;
+            font-family: "Manrope";
+            margin-bottom: 9px;
+            font-size: 19px;
         }
 
         .service-card p {
             color: var(--gray);
             font-size: 14px;
-
-            margin-bottom: 22px;
-
-            position: relative;
-            z-index: 2;
+            margin-bottom: 20px;
         }
 
         .service-link {
             color: var(--blue);
-
-            font-size: 13px;
             font-weight: 800;
-
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-
+            font-size: 13px;
             position: relative;
             z-index: 2;
         }
 
-        .service-link span {
-            transition: transform .3s ease;
-        }
-
-        .service-card:hover .service-link span {
-            transform: translateX(5px);
-        }
-
 
         /* =========================================================
-           BENEFICIOS
+           POR QUÉ
         ========================================================= */
 
-        .benefits-grid {
+        .why {
+            background: var(--gray-bg);
+        }
+
+        .why-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 18px;
         }
 
-        .benefit {
-            padding: 30px 25px;
-
-            border: 1px solid var(--border);
-
+        .why-card {
+            padding: 27px;
+            background: white;
             border-radius: var(--radius);
-
+            border: 1px solid var(--border);
             transition: .3s ease;
         }
 
-        .benefit:hover {
+        .why-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--shadow);
         }
 
-        .benefit-number {
-            width: 38px;
-            height: 38px;
-
-            display: grid;
-            place-items: center;
-
-            border-radius: 10px;
-
-            background: var(--orange-light);
+        .why-number {
             color: var(--orange);
-
-            font-size: 12px;
-            font-weight: 900;
-
+            font-family: "Manrope";
+            font-size: 14px;
+            font-weight: 800;
             margin-bottom: 25px;
         }
 
-        .benefit h3 {
-            font-family: "Manrope", sans-serif;
-
+        .why-card h3 {
+            font-family: "Manrope";
             color: var(--blue-dark);
-
-            font-size: 17px;
-
-            margin-bottom: 8px;
+            margin-bottom: 9px;
         }
 
-        .benefit p {
+        .why-card p {
             color: var(--gray);
-            font-size: 13px;
+            font-size: 14px;
         }
 
 
         /* =========================================================
-           PROCESO
+           COMO FUNCIONA
         ========================================================= */
 
         .process {
-            background: var(--gray-bg);
+            background: white;
         }
 
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-
+        .process-container {
             position: relative;
         }
 
         .process-line {
             position: absolute;
-
-            left: 11%;
-            right: 11%;
-            top: 34px;
-
+            top: 52px;
+            left: 10%;
+            right: 10%;
             height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--orange));
+            opacity: .2;
+        }
 
-            background: #D8E2EC;
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 25px;
+            position: relative;
         }
 
         .process-step {
-            position: relative;
-            z-index: 2;
-
             text-align: center;
-
-            padding: 0 15px;
         }
 
-        .step-number {
-            width: 68px;
-            height: 68px;
-
+        .process-icon {
+            width: 100px;
+            height: 100px;
             display: grid;
             place-items: center;
-
-            margin: auto auto 25px;
-
+            margin: 0 auto 23px;
             border-radius: 50%;
-
             background: white;
-
-            border: 6px solid var(--gray-bg);
-
-            box-shadow: 0 0 0 2px var(--blue-light);
-
+            border: 8px solid var(--gray-bg);
             color: var(--blue);
+            font-size: 27px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+            transition: .3s ease;
+        }
 
-            font-family: "Manrope", sans-serif;
+        .process-step:hover .process-icon {
+            background: var(--blue);
+            color: white;
+            transform: translateY(-6px);
+        }
 
-            font-size: 17px;
+        .process-step span {
+            color: var(--orange);
+            font-size: 12px;
             font-weight: 900;
         }
 
-        .process-step:nth-child(odd) .step-number {
-            box-shadow: 0 0 0 2px var(--blue);
-        }
-
         .process-step h3 {
+            font-family: "Manrope";
             color: var(--blue-dark);
-
-            font-family: "Manrope", sans-serif;
-
-            font-size: 16px;
-
-            margin-bottom: 8px;
+            font-size: 17px;
+            margin: 5px 0 8px;
         }
 
         .process-step p {
-            color: var(--gray);
             font-size: 13px;
+            color: var(--gray);
         }
 
 
         /* =========================================================
-           TÉCNICOS
+           TECNICOS
         ========================================================= */
 
-        .team-intro {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 30px;
+        .technicians-section {
+            background: var(--gray-bg);
         }
 
-        .team-grid {
+        .technicians-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4,1fr);
             gap: 20px;
         }
 
-        .technician-card {
-            border: 1px solid var(--border);
-
+        .tech-card {
             background: white;
-
+            border: 1px solid var(--border);
             border-radius: var(--radius);
-
             overflow: hidden;
-
             transition: .35s ease;
-
-            position: relative;
         }
 
-        .technician-card:hover {
+        .tech-card:hover {
             transform: translateY(-8px);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-hover);
         }
 
         .tech-photo {
-            height: 230px;
-
+            height: 220px;
             position: relative;
-
             display: flex;
-            align-items: end;
+            align-items: flex-end;
             justify-content: center;
-
+            background: linear-gradient(145deg, #e9f3ff, #f8fbff);
             overflow: hidden;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--blue-light),
-                    #F8FAFC
-                );
         }
 
         .tech-photo::before {
             content: "";
-
             position: absolute;
-
-            width: 170px;
-            height: 170px;
-
+            width: 180px;
+            height: 180px;
             border-radius: 50%;
-
-            background: rgba(22,119,255,.09);
-
-            top: 30px;
+            background: var(--blue-light);
+            top: 25px;
         }
 
-        .tech-person {
-            width: 115px;
-            height: 150px;
-
+        .avatar-person {
             position: relative;
+            width: 115px;
+            height: 165px;
             z-index: 2;
         }
 
-        .person-head {
-            width: 67px;
-            height: 70px;
-
-            background: #E6A56D;
-
-            border: 4px solid var(--blue-dark);
-
-            border-radius: 45%;
-
-            margin: auto;
-
-            position: relative;
+        .avatar-head {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            left: 28px;
+            top: 18px;
+            background: #e9a97d;
+            border: 3px solid var(--blue-dark);
         }
 
-        .person-head::before,
-        .person-head::after {
-            content: "";
-
+        .avatar-hair {
             position: absolute;
-
-            width: 7px;
-            height: 9px;
-
+            width: 50px;
+            height: 22px;
             background: var(--blue-dark);
-
-            border-radius: 50%;
-
-            top: 32px;
+            border-radius: 30px 30px 5px 5px;
+            top: -4px;
+            left: 3px;
         }
 
-        .person-head::before {
-            left: 18px;
-        }
-
-        .person-head::after {
-            right: 18px;
-        }
-
-        .person-body {
-            width: 95px;
+        .avatar-body {
+            position: absolute;
+            width: 75px;
             height: 85px;
-
             background: var(--blue);
-
-            border: 4px solid var(--blue-dark);
-
-            border-radius: 25px 25px 10px 10px;
-
-            margin: -2px auto 0;
-
-            position: relative;
+            border: 3px solid var(--blue-dark);
+            border-radius: 18px 18px 5px 5px;
+            top: 76px;
+            left: 20px;
         }
 
-        .person-body::after {
-            content: "TÉCNICO";
-
+        .avatar-body::after {
+            content: "SY";
             position: absolute;
-
-            left: 50%;
-            top: 24px;
-
-            transform: translateX(-50%);
-
             color: white;
-
-            font-size: 7px;
+            font-size: 12px;
             font-weight: 900;
-
-            letter-spacing: .06em;
-        }
-
-        .tech-status {
-            position: absolute;
-
-            top: 15px;
-            right: 15px;
-
-            background: white;
-
-            border: 1px solid var(--border);
-
-            padding: 7px 9px;
-
-            border-radius: 999px;
-
-            display: flex;
-            align-items: center;
-            gap: 5px;
-
-            font-size: 10px;
-            font-weight: 800;
-
-            color: #3A4852;
-        }
-
-        .tech-status i {
-            width: 6px;
-            height: 6px;
-
-            background: #22C55E;
-
-            border-radius: 50%;
+            top: 30px;
+            left: 24px;
         }
 
         .tech-info {
@@ -1342,46 +1135,26 @@
         }
 
         .tech-info h3 {
-            font-family: "Manrope", sans-serif;
-
             color: var(--blue-dark);
-
+            font-family: "Manrope";
             font-size: 18px;
-
             margin-bottom: 5px;
         }
 
-        .specialty {
+        .tech-specialty {
             display: inline-block;
-
+            color: var(--blue);
             font-size: 11px;
             font-weight: 800;
-
-            color: var(--blue);
-
-            margin-bottom: 12px;
+            background: var(--blue-light);
+            padding: 5px 9px;
+            border-radius: 7px;
+            margin-bottom: 13px;
         }
 
         .tech-info p {
             color: var(--gray);
-            font-size: 12px;
-
-            margin-bottom: 18px;
-        }
-
-        .tech-tag {
-            display: inline-flex;
-
-            padding: 7px 10px;
-
-            background: var(--gray-bg);
-
-            color: #536675;
-
-            border-radius: 8px;
-
-            font-size: 10px;
-            font-weight: 800;
+            font-size: 13px;
         }
 
 
@@ -1390,176 +1163,129 @@
         ========================================================= */
 
         .request {
+            background: white;
+        }
+
+        .request-box {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
             background: var(--blue-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .request-info {
+            padding: 55px;
+            color: white;
             position: relative;
             overflow: hidden;
         }
 
-        .request::before {
+        .request-info::after {
             content: "";
-
             position: absolute;
-
-            width: 500px;
-            height: 500px;
-
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,.1);
             border-radius: 50%;
-
-            border: 1px solid rgba(255,255,255,.06);
-
-            right: -200px;
-            top: -250px;
+            right: -160px;
+            bottom: -160px;
         }
 
-        .request-grid {
-            display: grid;
-            grid-template-columns: .8fr 1.2fr;
-
-            gap: 70px;
-
-            position: relative;
-            z-index: 2;
+        .request-info h2 {
+            font-family: "Manrope";
+            font-size: 35px;
+            line-height: 1.15;
+            margin-bottom: 15px;
         }
 
-        .request-copy {
-            color: white;
-        }
-
-        .request-copy .section-label {
-            background: rgba(255,255,255,.08);
-            color: white;
-        }
-
-        .request-copy h2 {
-            font-family: "Manrope", sans-serif;
-
-            font-size: clamp(34px, 5vw, 52px);
-
-            line-height: 1.05;
-
-            letter-spacing: -.04em;
-
-            margin-bottom: 20px;
-        }
-
-        .request-copy p {
+        .request-info p {
             color: rgba(255,255,255,.65);
-
-            font-size: 15px;
-
-            max-width: 450px;
+            font-size: 14px;
+            margin-bottom: 28px;
         }
 
         .request-points {
-            margin-top: 30px;
-
             display: grid;
-            gap: 12px;
+            gap: 13px;
         }
 
-        .request-point {
+        .request-points li {
             display: flex;
             align-items: center;
             gap: 10px;
-
-            color: rgba(255,255,255,.8);
-
             font-size: 13px;
+            color: rgba(255,255,255,.85);
         }
 
-        .request-point span {
-            width: 25px;
-            height: 25px;
-
+        .check {
+            width: 24px;
+            height: 24px;
             display: grid;
             place-items: center;
-
-            border-radius: 8px;
-
             background: rgba(255,255,255,.1);
-
+            border-radius: 50%;
             color: var(--orange);
+            font-size: 12px;
         }
 
-        .form-box {
+        .request-form {
             background: white;
-
-            padding: 32px;
-
-            border-radius: 24px;
-
-            box-shadow: var(--shadow-lg);
-        }
-
-        .form-box h3 {
-            font-family: "Manrope", sans-serif;
-
-            color: var(--blue-dark);
-
-            font-size: 22px;
-
-            margin-bottom: 25px;
+            padding: 45px;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 17px;
+            grid-template-columns: repeat(2,1fr);
+            gap: 18px;
         }
 
         .form-group {
-            display: grid;
+            display: flex;
+            flex-direction: column;
             gap: 7px;
         }
 
         .form-group.full {
-            grid-column: 1 / -1;
+            grid-column: 1/-1;
         }
 
         .form-group label {
-            font-size: 11px;
+            color: var(--blue-dark);
+            font-size: 12px;
             font-weight: 800;
-            color: #4C6070;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-
             padding: 13px 14px;
-
-            background: #F8FAFC;
-
             border: 1px solid var(--border);
-
             border-radius: 10px;
-
             outline: none;
-
             color: var(--gray-dark);
-
-            font-size: 13px;
-
-            transition: .25s;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 110px;
+            background: #fbfcfd;
+            transition: .25s ease;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
-            background: white;
             border-color: var(--blue);
+            background: white;
             box-shadow: 0 0 0 4px rgba(22,119,255,.08);
         }
 
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
         .form-submit {
+            margin-top: 18px;
             width: 100%;
-            margin-top: 20px;
         }
 
 
@@ -1571,132 +1297,110 @@
             background: var(--gray-bg);
         }
 
-        .testimonial-grid {
+        .testimonials-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3,1fr);
             gap: 20px;
         }
 
         .testimonial {
             background: white;
-
             border: 1px solid var(--border);
-
-            padding: 28px;
-
             border-radius: var(--radius);
-
-            transition: .3s;
+            padding: 30px;
+            transition: .3s ease;
         }
 
         .testimonial:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-sm);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
         }
 
         .stars {
             color: var(--orange);
             letter-spacing: 3px;
-
-            font-size: 14px;
-
-            margin-bottom: 17px;
+            margin-bottom: 18px;
         }
 
         .testimonial p {
-            color: #506273;
-
+            color: #526579;
             font-size: 14px;
-
-            line-height: 1.7;
-
-            margin-bottom: 25px;
+            line-height: 1.8;
+            margin-bottom: 23px;
         }
 
-        .testimonial-author {
+        .testimonial-user {
             display: flex;
             align-items: center;
             gap: 11px;
         }
 
-        .author-avatar {
-            width: 38px;
-            height: 38px;
-
+        .user-avatar {
+            width: 40px;
+            height: 40px;
             display: grid;
             place-items: center;
-
+            background: var(--blue);
+            color: white;
             border-radius: 50%;
-
-            background: var(--blue-light);
-
-            color: var(--blue);
-
-            font-size: 11px;
-            font-weight: 900;
-        }
-
-        .testimonial-author strong {
-            display: block;
-
-            color: var(--blue-dark);
-
             font-size: 12px;
+            font-weight: 800;
         }
 
-        .testimonial-author span {
-            color: var(--gray);
+        .testimonial-user strong {
+            display: block;
+            color: var(--blue-dark);
+            font-size: 13px;
+        }
 
-            font-size: 10px;
+        .testimonial-user span {
+            font-size: 11px;
+            color: var(--gray);
         }
 
 
         /* =========================================================
-           CTA FINAL
+           CTA
         ========================================================= */
 
-        .final-cta {
-            padding: 80px 0;
+        .cta {
+            padding: 90px 0;
+            background: white;
         }
 
         .cta-box {
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--blue),
-                    var(--blue-dark)
-                );
-
-            color: white;
-
-            border-radius: 30px;
-
+            position: relative;
+            overflow: hidden;
+            background: var(--blue);
+            border-radius: var(--radius-lg);
             padding: 65px;
-
+            color: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             gap: 40px;
+        }
 
-            position: relative;
-            overflow: hidden;
+        .cta-box::before,
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+        }
+
+        .cta-box::before {
+            width: 400px;
+            height: 400px;
+            right: -200px;
+            top: -200px;
         }
 
         .cta-box::after {
-            content: "";
-
-            position: absolute;
-
-            width: 350px;
-            height: 350px;
-
-            border-radius: 50%;
-
-            border: 1px solid rgba(255,255,255,.1);
-
-            right: -130px;
-            top: -160px;
+            width: 250px;
+            height: 250px;
+            left: -150px;
+            bottom: -160px;
         }
 
         .cta-content {
@@ -1705,30 +1409,21 @@
         }
 
         .cta-content h2 {
-            font-family: "Manrope", sans-serif;
-
-            font-size: clamp(32px, 5vw, 50px);
-
-            line-height: 1;
-
-            letter-spacing: -.04em;
-
-            margin-bottom: 15px;
+            font-family: "Manrope";
+            font-size: clamp(2rem,4vw,3rem);
+            line-height: 1.1;
+            margin-bottom: 14px;
         }
 
         .cta-content p {
-            color: rgba(255,255,255,.7);
-
-            max-width: 570px;
-
-            font-size: 15px;
+            color: rgba(255,255,255,.72);
+            max-width: 600px;
         }
 
-        .cta-box .btn {
-            flex-shrink: 0;
-
+        .cta .btn {
             position: relative;
             z-index: 3;
+            flex-shrink: 0;
         }
 
 
@@ -1737,72 +1432,93 @@
         ========================================================= */
 
         footer {
-            background: #0B2034;
+            background: #0b2238;
             color: white;
-
             padding: 65px 0 25px;
         }
 
         .footer-grid {
             display: grid;
-
             grid-template-columns: 1.5fr 1fr 1fr 1fr;
-
-            gap: 50px;
-
-            padding-bottom: 50px;
-
-            border-bottom: 1px solid rgba(255,255,255,.08);
+            gap: 45px;
+            padding-bottom: 45px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
         }
 
         .footer-brand p {
             color: rgba(255,255,255,.55);
-
             font-size: 13px;
-
-            max-width: 300px;
-
-            margin-top: 17px;
+            max-width: 310px;
+            margin-top: 18px;
         }
 
-        .footer-title {
-            font-size: 12px;
-            font-weight: 900;
-
-            text-transform: uppercase;
-            letter-spacing: .08em;
-
-            margin-bottom: 20px;
-        }
-
-        .footer-links {
-            display: grid;
-            gap: 11px;
-        }
-
-        .footer-links a {
-            color: rgba(255,255,255,.55);
-
-            font-size: 12px;
-
-            transition: .25s;
-        }
-
-        .footer-links a:hover {
+        footer .logo {
             color: white;
-            transform: translateX(3px);
+        }
+
+        footer .logo span {
+            color: #62a5ff;
+        }
+
+        footer .logo-icon {
+            background: var(--orange);
+        }
+
+        .footer-column h4 {
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a,
+        .footer-column span {
+            font-size: 12px;
+            color: rgba(255,255,255,.52);
+            transition: .2s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
         }
 
         .footer-bottom {
+            padding-top: 22px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
             gap: 20px;
+        }
 
-            padding-top: 22px;
-
+        .footer-bottom p {
             color: rgba(255,255,255,.4);
+            font-size: 11px;
+        }
 
-            font-size: 10px;
+        .socials {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 9px;
+            color: rgba(255,255,255,.7);
+            font-size: 12px;
+            transition: .2s ease;
+        }
+
+        .social:hover {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+            transform: translateY(-2px);
         }
 
 
@@ -1810,32 +1526,8 @@
            ANIMACIONES
         ========================================================= */
 
-        @keyframes heroText {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes heroVisual {
-            from {
-                opacity: 0;
-                transform: translateX(30px) scale(.96);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-            }
-        }
-
-        @keyframes floating {
-            0%, 100% {
+        @keyframes float {
+            0%,100% {
                 transform: translateY(0);
             }
 
@@ -1844,29 +1536,48 @@
             }
         }
 
-        @keyframes rotate {
+        @keyframes heroLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
             to {
-                transform: rotate(360deg);
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes heroRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
             }
         }
 
         @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
+            0%,100% {
+                box-shadow: 0 0 0 0 rgba(22,119,255,.2);
             }
 
             50% {
-                transform: scale(1.04);
+                box-shadow: 0 0 0 12px rgba(22,119,255,0);
             }
+        }
+
+        .status-dot {
+            animation: pulse 2s infinite;
         }
 
         .reveal {
             opacity: 0;
             transform: translateY(25px);
-
-            transition:
-                opacity .7s ease,
-                transform .7s ease;
+            transition: .7s ease;
         }
 
         .reveal.visible {
@@ -1879,204 +1590,190 @@
            RESPONSIVE
         ========================================================= */
 
-        @media (max-width: 1000px) {
+        @media (max-width: 1050px) {
+
+            .nav-links {
+                gap: 18px;
+            }
 
             .hero-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
+                gap: 30px;
             }
 
-            .hero-content {
-                display: flex;
-                align-items: center;
-                flex-direction: column;
-            }
-
-            .hero-visual {
-                min-height: 450px;
+            .hero-circle {
+                width: 350px;
+                height: 350px;
             }
 
             .services-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2,1fr);
             }
 
-            .benefits-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .why-grid {
+                grid-template-columns: repeat(2,1fr);
             }
 
-            .team-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .technicians-grid {
+                grid-template-columns: repeat(2,1fr);
             }
 
-            .request-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .testimonial-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
 
 
-        @media (max-width: 760px) {
+        @media (max-width: 850px) {
 
-            .navbar {
-                height: 68px;
+            .nav-links,
+            .nav-button {
+                display: none;
             }
 
-            .nav-links {
-                position: fixed;
-
-                left: 20px;
-                right: 20px;
-                top: 78px;
-
-                background: white;
-
-                border: 1px solid var(--border);
-
-                border-radius: 18px;
-
-                padding: 22px;
-
-                display: none;
-
-                flex-direction: column;
-                align-items: stretch;
-
-                gap: 20px;
-
-                box-shadow: var(--shadow);
-
-                animation: menuIn .25s ease;
+            .menu-btn {
+                display: block;
             }
 
             .nav-links.active {
                 display: flex;
-            }
-
-            .nav-links .btn {
+                position: absolute;
+                top: 78px;
+                left: 0;
                 width: 100%;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .menu-toggle.active span:nth-child(1) {
-                transform: translateY(7px) rotate(45deg);
-            }
-
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .menu-toggle.active span:nth-child(3) {
-                transform: translateY(-7px) rotate(-45deg);
-            }
-
-            .nav-desktop-btn {
-                display: none;
+                background: white;
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+                box-shadow: var(--shadow);
             }
 
             .hero {
                 min-height: auto;
-                padding-top: 120px;
-                padding-bottom: 70px;
             }
 
-            .hero h1 {
-                font-size: 46px;
+            .hero-grid {
+                grid-template-columns: 1fr;
+                padding: 70px 0 80px;
             }
 
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero h1,
             .hero-description {
-                font-size: 16px;
+                margin-left: auto;
+                margin-right: auto;
             }
 
-            .tech-circle {
-                width: 310px;
-                height: 310px;
+            .hero-buttons,
+            .hero-trust {
+                justify-content: center;
             }
 
-            .mascot {
-                transform: scale(.78);
-            }
-
-            .tool-float {
-                transform: scale(.8);
-            }
-
-            .tool-1 {
-                left: 0;
-            }
-
-            .tool-2 {
-                right: 0;
+            .hero-visual {
+                min-height: 470px;
             }
 
             .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stat {
-                border-bottom: 1px solid rgba(255,255,255,.12);
+                grid-template-columns: repeat(2,1fr);
+                gap: 25px;
             }
 
             .stat:nth-child(2) {
-                border-right: none;
+                border: 0;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2,1fr);
+                gap: 45px 20px;
+            }
+
+            .process-line {
+                display: none;
+            }
+
+            .request-box {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: min(100% - 28px, var(--container));
             }
 
             .section {
-                padding: 80px 0;
+                padding: 75px 0;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .house {
+                transform: translate(-50%,-50%) scale(.75);
+            }
+
+            .technician {
+                transform: scale(.8);
+                right: -20px;
+            }
+
+            .floating-one {
+                left: -5px;
+                top: 70px;
+            }
+
+            .floating-two {
+                right: -10px;
+                top: 160px;
+            }
+
+            .floating-three {
+                left: -5px;
+                bottom: 40px;
             }
 
             .services-grid,
-            .benefits-grid,
-            .team-grid {
+            .why-grid,
+            .technicians-grid,
+            .testimonials-grid {
                 grid-template-columns: 1fr;
             }
 
             .process-grid {
                 grid-template-columns: 1fr;
-                gap: 35px;
             }
 
-            .process-line {
-                top: 20px;
-                bottom: 20px;
-                left: 50%;
-                right: auto;
-
-                width: 2px;
-                height: auto;
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
             }
 
-            .process-step {
-                display: grid;
-
-                grid-template-columns: 70px 1fr;
-
-                text-align: left;
-
-                align-items: center;
-
-                gap: 20px;
+            .stat {
+                border: 0;
             }
 
-            .step-number {
-                margin: 0;
-            }
-
-            .team-intro {
-                display: block;
-            }
-
-            .team-intro .btn {
-                margin-top: 20px;
+            .request-info,
+            .request-form {
+                padding: 30px 22px;
             }
 
             .form-grid {
@@ -2088,91 +1785,21 @@
             }
 
             .cta-box {
-                padding: 45px 30px;
+                padding: 40px 25px;
                 flex-direction: column;
                 align-items: flex-start;
             }
 
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 35px;
+                gap: 30px;
             }
 
             .footer-bottom {
                 flex-direction: column;
-            }
-        }
-
-
-        @media (max-width: 480px) {
-
-            .container,
-            .nav-container {
-                width: min(100% - 28px, 1160px);
+                align-items: flex-start;
             }
 
-            .hero h1 {
-                font-size: 40px;
-            }
-
-            .hero-actions {
-                width: 100%;
-            }
-
-            .hero-actions .btn {
-                width: 100%;
-            }
-
-            .tech-circle {
-                width: 270px;
-                height: 270px;
-            }
-
-            .mascot {
-                transform: scale(.67);
-            }
-
-            .form-box {
-                padding: 22px;
-            }
-
-            .cta-box {
-                border-radius: 22px;
-            }
-        }
-
-        @keyframes menuIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-
-        /* =========================================================
-           ACCESIBILIDAD
-        ========================================================= */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
         }
 
     </style>
@@ -2182,1708 +1809,1585 @@
 <body>
 
 
-    <!-- =========================================================
-         NAVBAR
-    ========================================================= -->
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
 
-    <header class="navbar" id="navbar">
+<header class="navbar" id="navbar">
 
-        <div class="nav-container">
+    <div class="container nav-container">
 
-            <a href="#inicio" class="logo">
+        <a href="#inicio" class="logo">
 
-                <div class="logo-symbol">
+            <div class="logo-icon">
 
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.3"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
 
-                        <path d="M3 11.5 12 4l9 7.5"></path>
-                        <path d="M5.5 10.5V20h13v-9.5"></path>
-                        <path d="m13.5 8-2 4h2l-1 4 4-6h-2l1-2z"></path>
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5 9.5V21h14V9.5"></path>
+
+                    <path d="M13 7.5l-2 4h2l-2 4"></path>
+
+                </svg>
+
+            </div>
+
+            Soluciona <span>Ya</span>
+
+        </a>
+
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#tecnicos">Técnicos</a>
+            <a href="#proceso">Cómo funciona</a>
+            <a href="#contacto">Contacto</a>
+
+        </nav>
+
+
+        <a href="#solicitar" class="nav-button">
+            Solicitar servicio →
+        </a>
+
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="inicio">
+
+    <div class="container hero-grid">
+
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+
+                <span class="status-dot"></span>
+
+                Servicio técnico integral
+
+            </div>
+
+
+            <h1>
+                ¿Algo dejó de funcionar?
+                <span>Nosotros lo solucionamos.</span>
+            </h1>
+
+
+            <p class="hero-description">
+
+                Servicio técnico integral para tu hogar,
+                con especialistas en tecnología,
+                electrodomésticos, electricidad,
+                plomería e instalaciones.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#solicitar" class="btn btn-primary">
+
+                    Solicitar servicio
+                    →
+
+                </a>
+
+
+                <a href="#servicios" class="btn btn-secondary">
+
+                    Ver servicios
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-trust">
+
+                <div class="avatar-stack">
+
+                    <div class="mini-avatar">MB</div>
+                    <div class="mini-avatar">DG</div>
+                    <div class="mini-avatar">RR</div>
+                    <div class="mini-avatar">JS</div>
+
+                </div>
+
+
+                <div class="trust-text">
+
+                    <strong>Equipo técnico especializado</strong>
+
+                    Soluciones pensadas para tu hogar
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HERO VISUAL -->
+
+        <div class="hero-visual">
+
+            <div class="hero-circle">
+
+
+                <!-- CASA -->
+
+                <div class="house">
+
+                    <div class="house-roof"></div>
+
+                    <div class="house-window window-left"></div>
+
+                    <div class="house-window window-right"></div>
+
+                    <div class="house-door"></div>
+
+                </div>
+
+
+                <!-- RAYO -->
+
+                <div class="lightning">
+
+                    <svg viewBox="0 0 80 110">
+
+                        <polygon
+                            points="45,2 10,58 35,58 25,108 70,43 44,43"
+                            fill="#FF8A00"
+                            stroke="#102A43"
+                            stroke-width="4"
+                            stroke-linejoin="round"
+                        />
 
                     </svg>
 
                 </div>
 
-                <div class="logo-text">
-                    Solu<span>ciona</span>
-                </div>
 
-            </a>
+                <!-- HERRAMIENTA -->
 
+                <div class="tool">
 
-            <nav class="nav-links" id="navLinks">
+                    <div class="tool-head"></div>
 
-                <a href="#inicio">Inicio</a>
-                <a href="#servicios">Servicios</a>
-                <a href="#tecnicos">Técnicos</a>
-                <a href="#proceso">Cómo funciona</a>
-                <a href="#contacto">Contacto</a>
-
-                <a href="#solicitar" class="btn btn-primary">
-                    Solicitar servicio
-                </a>
-
-            </nav>
-
-
-            <a href="#solicitar"
-               class="btn btn-primary nav-desktop-btn">
-
-                Solicitar servicio
-
-            </a>
-
-
-            <button class="menu-toggle"
-                    id="menuToggle"
-                    aria-label="Abrir menú">
-
-                <span></span>
-                <span></span>
-                <span></span>
-
-            </button>
-
-        </div>
-
-    </header>
-
-
-
-    <!-- =========================================================
-         HERO
-    ========================================================= -->
-
-    <main>
-
-        <section class="hero" id="inicio">
-
-            <div class="container hero-grid">
-
-
-                <div class="hero-content">
-
-                    <div class="hero-badge">
-                        <i></i>
-                        Servicio técnico integral en Fonseca
-                    </div>
-
-
-                    <h1>
-                        ¿Algo dejó de funcionar?
-                        <span>Nosotros lo solucionamos.</span>
-                    </h1>
-
-
-                    <p class="hero-description">
-
-                        Servicio técnico integral para tu hogar,
-                        con especialistas en tecnología,
-                        electrodomésticos, electricidad,
-                        plomería, instalaciones y mantenimiento.
-
-                    </p>
-
-
-                    <div class="hero-actions">
-
-                        <a href="#solicitar"
-                           class="btn btn-primary">
-
-                            Solicitar servicio
-
-                            <span>→</span>
-
-                        </a>
-
-
-                        <a href="#servicios"
-                           class="btn btn-secondary">
-
-                            Ver servicios
-
-                        </a>
-
-                    </div>
-
-
-                    <div class="hero-trust">
-
-                        <div class="trust-avatars">
-
-                            <div class="trust-avatar">DG</div>
-                            <div class="trust-avatar">JS</div>
-                            <div class="trust-avatar">RR</div>
-                            <div class="trust-avatar">MB</div>
-
-                        </div>
-
-                        <div class="trust-text">
-
-                            <strong>Equipo local</strong><br>
-                            Técnicos preparados para ayudarte
-
-                        </div>
-
-                    </div>
+                    <div class="tool-handle"></div>
 
                 </div>
-
 
 
                 <!-- MASCOTA -->
 
-                <div class="hero-visual">
+                <div class="technician">
 
-                    <div class="tech-circle">
+                    <div class="helmet"></div>
 
+                    <div class="tech-head">
 
-                        <div class="tool-float tool-1">
+                        <div class="tech-hair"></div>
 
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
+                        <span class="tech-eye eye-one"></span>
+                        <span class="tech-eye eye-two"></span>
 
-                                <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4z"></path>
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="tool-float tool-2">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M13 2 3 14h9l-1 8 10-12h-9z"></path>
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="tool-float tool-3">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <path d="M7 8h10M7 12h6"></path>
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="tool-float tool-4">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M12 2v20"></path>
-                                <path d="M2 12h20"></path>
-                                <circle cx="12" cy="12" r="8"></circle>
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="mascot">
-
-
-                            <div class="mascot-head">
-
-                                <div class="helmet"></div>
-
-                                <div class="eye left"></div>
-                                <div class="eye right"></div>
-
-                                <div class="smile"></div>
-
-                            </div>
-
-
-                            <div class="mascot-body">
-
-                                <div class="mascot-shirt"></div>
-
-                                <div class="wrench"></div>
-
-                                <div class="toolbox"></div>
-
-                            </div>
-
-
-                        </div>
+                        <span class="tech-smile"></span>
 
                     </div>
 
-                </div>
 
-            </div>
+                    <div class="tech-body"></div>
 
-        </section>
+                    <div class="tech-arm arm-left"></div>
 
+                    <div class="tech-arm arm-right"></div>
 
-
-        <!-- =====================================================
-             ESTADÍSTICAS
-        ====================================================== -->
-
-        <section class="stats">
-
-            <div class="container stats-grid">
-
-                <div class="stat">
-                    <strong>6+</strong>
-                    <span>Áreas de servicio</span>
-                </div>
-
-                <div class="stat">
-                    <strong>24/7</strong>
-                    <span>Atención proyectada</span>
-                </div>
-
-                <div class="stat">
-                    <strong>100%</strong>
-                    <span>Enfoque en soluciones</span>
-                </div>
-
-                <div class="stat">
-                    <strong>1</strong>
-                    <span>Solo lugar para ayudarte</span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             SERVICIOS
-        ====================================================== -->
-
-        <section class="section services" id="servicios">
-
-            <div class="container">
-
-
-                <div class="section-heading center reveal">
-
-                    <span class="section-label">
-                        Nuestros servicios
-                    </span>
-
-                    <h2>
-                        Solucionamos lo que tu hogar necesita
-                    </h2>
-
-                    <p>
-                        Un equipo preparado para atender diferentes
-                        necesidades técnicas desde un solo lugar.
-                    </p>
+                    <div class="toolbox"></div>
 
                 </div>
 
 
-                <div class="services-grid">
+                <!-- FLOATING CARD -->
 
+                <div class="floating-card floating-one">
 
-                    <article class="service-card reveal">
+                    <div class="floating-icon">⚡</div>
 
-                        <div class="service-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-                                <path d="M8 7h8M8 11h8M8 15h3"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>Electrodomésticos</h3>
-
-                        <p>
-                            Diagnóstico y reparación de equipos
-                            esenciales para tu hogar.
-                        </p>
-
-                        <a href="#solicitar" class="service-link">
-                            Ver servicio <span>→</span>
-                        </a>
-
-                    </article>
-
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <rect x="6" y="2" width="12" height="20" rx="2"></rect>
-                                <path d="M10 18h4"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>Tecnología</h3>
-
-                        <p>
-                            Computadores, celulares, televisores
-                            y dispositivos electrónicos.
-                        </p>
-
-                        <a href="#solicitar" class="service-link">
-                            Ver servicio <span>→</span>
-                        </a>
-
-                    </article>
-
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M12 2v20"></path>
-                                <path d="M6 5h12"></path>
-                                <path d="M6 19h12"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>Electricidad</h3>
-
-                        <p>
-                            Instalaciones, revisiones y soluciones
-                            para problemas eléctricos.
-                        </p>
-
-                        <a href="#solicitar" class="service-link">
-                            Ver servicio <span>→</span>
-                        </a>
-
-                    </article>
-
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M12 3v18"></path>
-                                <path d="M5 8h14"></path>
-                                <path d="M5 16h14"></path>
-                                <path d="M7 3v5M17 16v5"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>Plomería</h3>
-
-                        <p>
-                            Reparación y mantenimiento de tuberías,
-                            llaves, fugas y sistemas de agua.
-                        </p>
-
-                        <a href="#solicitar" class="service-link">
-                            Ver servicio <span>→</span>
-                        </a>
-
-                    </article>
-
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M4 12h16"></path>
-                                <path d="M12 4v16"></path>
-                                <circle cx="12" cy="12" r="8"></circle>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>Instalaciones</h3>
-
-                        <p>
-                            Instalación de equipos, accesorios,
-                            dispositivos y soluciones para el hogar.
-                        </p>
-
-                        <a href="#solicitar" class="service-link">
-                            Ver servicio <span>→</span>
-                        </a>
-
-                    </article>
-
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4z"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>Mantenimiento</h3>
-
-                        <p>
-                            Mantenimiento preventivo y correctivo
-                            para conservar tu hogar funcionando.
-                        </p>
-
-                        <a href="#solicitar" class="service-link">
-                            Ver servicio <span>→</span>
-                        </a>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             BENEFICIOS
-        ====================================================== -->
-
-        <section class="section">
-
-            <div class="container">
-
-                <div class="section-heading reveal">
-
-                    <span class="section-label">
-                        ¿Por qué elegirnos?
-                    </span>
-
-                    <h2>
-                        Una solución pensada para tu tranquilidad
-                    </h2>
-
-                </div>
-
-
-                <div class="benefits-grid">
-
-
-                    <article class="benefit reveal">
-
-                        <div class="benefit-number">01</div>
-
-                        <h3>Especialistas</h3>
-
-                        <p>
-                            Técnicos preparados para diferentes
-                            tipos de problemas.
-                        </p>
-
-                    </article>
-
-
-                    <article class="benefit reveal">
-
-                        <div class="benefit-number">02</div>
-
-                        <h3>Rapidez</h3>
-
-                        <p>
-                            Respondemos de manera ágil cuando
-                            más necesitas una solución.
-                        </p>
-
-                    </article>
-
-
-                    <article class="benefit reveal">
-
-                        <div class="benefit-number">03</div>
-
-                        <h3>Confianza</h3>
-
-                        <p>
-                            Trabajamos pensando en la seguridad
-                            y tranquilidad de tu hogar.
-                        </p>
-
-                    </article>
-
-
-                    <article class="benefit reveal">
-
-                        <div class="benefit-number">04</div>
-
-                        <h3>Soluciones integrales</h3>
-
-                        <p>
-                            Diferentes necesidades cubiertas
-                            desde un mismo lugar.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             PROCESO
-        ====================================================== -->
-
-        <section class="section process" id="proceso">
-
-            <div class="container">
-
-                <div class="section-heading center reveal">
-
-                    <span class="section-label">
-                        Cómo funciona
-                    </span>
-
-                    <h2>
-                        De problema a solución
-                    </h2>
-
-                    <p>
-                        Un proceso sencillo para que puedas
-                        volver a disfrutar de tu hogar.
-                    </p>
-
-                </div>
-
-
-                <div class="process-grid">
-
-                    <div class="process-line"></div>
-
-
-                    <article class="process-step reveal">
-
-                        <div class="step-number">01</div>
-
-                        <div>
-                            <h3>Cuéntanos el problema</h3>
-
-                            <p>
-                                Explícanos qué está pasando
-                                con tu equipo o instalación.
-                            </p>
-                        </div>
-
-                    </article>
-
-
-                    <article class="process-step reveal">
-
-                        <div class="step-number">02</div>
-
-                        <div>
-                            <h3>Asignamos especialista</h3>
-
-                            <p>
-                                Identificamos el área adecuada
-                                para atender tu solicitud.
-                            </p>
-                        </div>
-
-                    </article>
-
-
-                    <article class="process-step reveal">
-
-                        <div class="step-number">03</div>
-
-                        <div>
-                            <h3>Revisamos y solucionamos</h3>
-
-                            <p>
-                                Analizamos el problema y
-                                planteamos una solución.
-                            </p>
-                        </div>
-
-                    </article>
-
-
-                    <article class="process-step reveal">
-
-                        <div class="step-number">04</div>
-
-                        <div>
-                            <h3>Tu hogar vuelve a funcionar</h3>
-
-                            <p>
-                                Terminamos el trabajo buscando
-                                dejar todo listo.
-                            </p>
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             TÉCNICOS
-        ====================================================== -->
-
-        <section class="section" id="tecnicos">
-
-            <div class="container">
-
-
-                <div class="team-intro">
-
-                    <div class="section-heading reveal">
-
-                        <span class="section-label">
-                            Nuestro equipo
-                        </span>
-
-                        <h2>
-                            Personas detrás de cada solución
-                        </h2>
-
-                        <p>
-                            Un equipo con diferentes habilidades
-                            para cubrir las necesidades técnicas
-                            del hogar.
-                        </p>
-
-                    </div>
-
-                    <a href="#solicitar"
-                       class="btn btn-secondary">
-
-                        Hablar con el equipo →
-
-                    </a>
-
-                </div>
-
-
-
-                <div class="team-grid">
-
-
-                    <!-- DAIVER -->
-
-                    <article class="technician-card reveal">
-
-                        <div class="tech-photo">
-
-                            <div class="tech-status">
-                                <i></i>
-                                Disponible
-                            </div>
-
-                            <div class="tech-person">
-
-                                <div class="person-head"></div>
-
-                                <div class="person-body"></div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="tech-info">
-
-                            <h3>Daiver Godoi</h3>
-
-                            <span class="specialty">
-                                Tecnología
-                            </span>
-
-                            <p>
-                                Enfocado en dispositivos,
-                                computadores y soluciones
-                                tecnológicas.
-                            </p>
-
-                            <span class="tech-tag">
-                                Tecnología
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <!-- JHOSSUE -->
-
-                    <article class="technician-card reveal">
-
-                        <div class="tech-photo">
-
-                            <div class="tech-status">
-                                <i></i>
-                                Disponible
-                            </div>
-
-                            <div class="tech-person">
-
-                                <div class="person-head"></div>
-
-                                <div class="person-body"></div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="tech-info">
-
-                            <h3>Jhossue Sanjuan</h3>
-
-                            <span class="specialty">
-                                Electricidad
-                            </span>
-
-                            <p>
-                                Orientado a instalaciones,
-                                electricidad y mantenimiento
-                                técnico.
-                            </p>
-
-                            <span class="tech-tag">
-                                Electricidad
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <!-- ROUSE -->
-
-                    <article class="technician-card reveal">
-
-                        <div class="tech-photo">
-
-                            <div class="tech-status">
-                                <i></i>
-                                Disponible
-                            </div>
-
-                            <div class="tech-person">
-
-                                <div class="person-head"></div>
-
-                                <div class="person-body"></div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="tech-info">
-
-                            <h3>Rouse Rodríguez</h3>
-
-                            <span class="specialty">
-                                Electrodomésticos
-                            </span>
-
-                            <p>
-                                Especialidad enfocada en equipos
-                                y soluciones para el hogar.
-                            </p>
-
-                            <span class="tech-tag">
-                                Electrodomésticos
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <!-- MANUEL -->
-
-                    <article class="technician-card reveal">
-
-                        <div class="tech-photo">
-
-                            <div class="tech-status">
-                                <i></i>
-                                Disponible
-                            </div>
-
-                            <div class="tech-person">
-
-                                <div class="person-head"></div>
-
-                                <div class="person-body"></div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="tech-info">
-
-                            <h3>Manuel Brito</h3>
-
-                            <span class="specialty">
-                                Mantenimiento
-                            </span>
-
-                            <p>
-                                Enfocado en mantenimiento general,
-                                instalaciones y soluciones prácticas.
-                            </p>
-
-                            <span class="tech-tag">
-                                Mantenimiento
-                            </span>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             SOLICITAR SERVICIO
-        ====================================================== -->
-
-        <section class="section request" id="solicitar">
-
-            <div class="container request-grid">
-
-
-                <div class="request-copy reveal">
-
-                    <span class="section-label">
-                        Solicitar servicio
-                    </span>
-
-                    <h2>
-                        Cuéntanos qué está pasando.
-                    </h2>
-
-                    <p>
-                        Esta es una maqueta del sistema de solicitud.
-                        Puedes completar el formulario para visualizar
-                        cómo funcionaría el proceso.
-                    </p>
-
-
-                    <div class="request-points">
-
-                        <div class="request-point">
-                            <span>✓</span>
-                            Atención personalizada
-                        </div>
-
-                        <div class="request-point">
-                            <span>✓</span>
-                            Especialista según el problema
-                        </div>
-
-                        <div class="request-point">
-                            <span>✓</span>
-                            Soluciones para diferentes áreas
-                        </div>
-
+                    <div>
+                        <strong>Respuesta rápida</strong>
+                        <span>Estamos para ayudarte</span>
                     </div>
 
                 </div>
 
 
+                <div class="floating-card floating-two">
 
-                <div class="form-box reveal">
+                    <div class="floating-icon">🔧</div>
 
-                    <h3>
-                        Solicita tu servicio
-                    </h3>
-
-
-                    <form id="serviceForm">
-
-                        <div class="form-grid">
-
-
-                            <div class="form-group">
-
-                                <label for="name">
-                                    Nombre completo
-                                </label>
-
-                                <input
-                                    id="name"
-                                    type="text"
-                                    placeholder="Tu nombre"
-                                    required
-                                >
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="phone">
-                                    Teléfono
-                                </label>
-
-                                <input
-                                    id="phone"
-                                    type="tel"
-                                    placeholder="300 000 0000"
-                                    required
-                                >
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="email">
-                                    Correo electrónico
-                                </label>
-
-                                <input
-                                    id="email"
-                                    type="email"
-                                    placeholder="correo@ejemplo.com"
-                                >
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="service">
-                                    Tipo de servicio
-                                </label>
-
-                                <select id="service" required>
-
-                                    <option value="">
-                                        Selecciona
-                                    </option>
-
-                                    <option>
-                                        Electrodomésticos
-                                    </option>
-
-                                    <option>
-                                        Tecnología
-                                    </option>
-
-                                    <option>
-                                        Electricidad
-                                    </option>
-
-                                    <option>
-                                        Plomería
-                                    </option>
-
-                                    <option>
-                                        Instalación
-                                    </option>
-
-                                    <option>
-                                        Mantenimiento
-                                    </option>
-
-                                    <option>
-                                        Otro
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-
-                            <div class="form-group full">
-
-                                <label for="problem">
-                                    Descripción del problema
-                                </label>
-
-                                <textarea
-                                    id="problem"
-                                    placeholder="Cuéntanos brevemente qué está sucediendo..."
-                                    required
-                                ></textarea>
-
-                            </div>
-
-                        </div>
-
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary form-submit">
-
-                            Solicitar servicio
-
-                            <span>→</span>
-
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             TESTIMONIOS
-        ====================================================== -->
-
-        <section class="section testimonials">
-
-            <div class="container">
-
-
-                <div class="section-heading center reveal">
-
-                    <span class="section-label">
-                        Testimonios
-                    </span>
-
-                    <h2>
-                        Lo que nuestros clientes podrían decir
-                    </h2>
-
-                    <p>
-                        Testimonios ficticios incluidos únicamente
-                        como parte de esta maqueta.
-                    </p>
-
-                </div>
-
-
-                <div class="testimonial-grid">
-
-
-                    <article class="testimonial reveal">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <p>
-                            “Me gustó mucho la idea de poder encontrar
-                            diferentes soluciones para mi casa desde
-                            un mismo servicio.”
-                        </p>
-
-                        <div class="testimonial-author">
-
-                            <div class="author-avatar">
-                                AC
-                            </div>
-
-                            <div>
-
-                                <strong>
-                                    Andrés C.
-                                </strong>
-
-                                <span>
-                                    Testimonio de maqueta
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="testimonial reveal">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <p>
-                            “La atención se siente cercana y profesional.
-                            La página explica claramente qué servicio
-                            necesito.”
-                        </p>
-
-                        <div class="testimonial-author">
-
-                            <div class="author-avatar">
-                                LM
-                            </div>
-
-                            <div>
-
-                                <strong>
-                                    Laura M.
-                                </strong>
-
-                                <span>
-                                    Testimonio de maqueta
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="testimonial reveal">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <p>
-                            “Tener tecnología, electricidad y mantenimiento
-                            en un mismo lugar hace que todo sea mucho más
-                            sencillo.”
-                        </p>
-
-                        <div class="testimonial-author">
-
-                            <div class="author-avatar">
-                                JP
-                            </div>
-
-                            <div>
-
-                                <strong>
-                                    Juan P.
-                                </strong>
-
-                                <span>
-                                    Testimonio de maqueta
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             CTA FINAL
-        ====================================================== -->
-
-        <section class="final-cta">
-
-            <div class="container">
-
-                <div class="cta-box reveal">
-
-                    <div class="cta-content">
-
-                        <h2>
-                            Tu problema tiene solución.
-                        </h2>
-
-                        <p>
-                            Cuéntanos qué está pasando y encontraremos
-                            la solución adecuada para tu hogar.
-                        </p>
-
-                    </div>
-
-
-                    <a href="#solicitar"
-                       class="btn btn-primary">
-
-                        Solicitar servicio →
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-
-    <!-- =========================================================
-         FOOTER
-    ========================================================= -->
-
-    <footer id="contacto">
-
-        <div class="container">
-
-
-            <div class="footer-grid">
-
-
-                <div class="footer-brand">
-
-                    <a href="#inicio" class="logo">
-
-                        <div class="logo-symbol">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M3 11.5 12 4l9 7.5"></path>
-                                <path d="M5.5 10.5V20h13v-9.5"></path>
-                                <path d="m13.5 8-2 4h2l-1 4 4-6h-2l1-2z"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <div class="logo-text"
-                             style="color:white;">
-
-                            Solu<span>ciona</span>
-
-                        </div>
-
-                    </a>
-
-
-                    <p>
-                        Todo para tu hogar, en un solo lugar.
-                        Soluciones técnicas con confianza,
-                        rapidez y cercanía.
-                    </p>
-
-                </div>
-
-
-
-                <div>
-
-                    <div class="footer-title">
-                        Servicios
-                    </div>
-
-                    <div class="footer-links">
-
-                        <a href="#servicios">
-                            Electrodomésticos
-                        </a>
-
-                        <a href="#servicios">
-                            Tecnología
-                        </a>
-
-                        <a href="#servicios">
-                            Electricidad
-                        </a>
-
-                        <a href="#servicios">
-                            Plomería
-                        </a>
-
-                        <a href="#servicios">
-                            Mantenimiento
-                        </a>
-
+                    <div>
+                        <strong>Soluciones reales</strong>
+                        <span>Expertos en el hogar</span>
                     </div>
 
                 </div>
 
 
+                <div class="floating-card floating-three">
 
-                <div>
+                    <div class="floating-icon">✓</div>
 
-                    <div class="footer-title">
-                        Empresa
-                    </div>
-
-                    <div class="footer-links">
-
-                        <a href="#inicio">
-                            Inicio
-                        </a>
-
-                        <a href="#tecnicos">
-                            Nuestro equipo
-                        </a>
-
-                        <a href="#proceso">
-                            Cómo funciona
-                        </a>
-
-                        <a href="#solicitar">
-                            Solicitar servicio
-                        </a>
-
+                    <div>
+                        <strong>Servicio confiable</strong>
+                        <span>Tu hogar primero</span>
                     </div>
 
                 </div>
-
-
-
-                <div>
-
-                    <div class="footer-title">
-                        Contacto
-                    </div>
-
-                    <div class="footer-links">
-
-                        <a href="#solicitar">
-                            Fonseca, La Guajira
-                        </a>
-
-                        <a href="#solicitar">
-                            Atención al cliente
-                        </a>
-
-                        <a href="#solicitar">
-                            Redes sociales
-                        </a>
-
-                        <a href="#solicitar">
-                            Horario de atención
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="footer-bottom">
-
-                <span>
-                    © 2026 Soluciona. Proyecto de maqueta.
-                </span>
-
-                <span>
-                    Todo para tu hogar, en un solo lugar.
-                </span>
 
             </div>
 
         </div>
 
-    </footer>
+    </div>
 
+</section>
 
 
-    <!-- =========================================================
-         JAVASCRIPT
-    ========================================================= -->
 
-    <script>
+<!-- =========================================================
+     STATS
+========================================================= -->
 
-        /* =========================================================
-           NAVBAR AL HACER SCROLL
-        ========================================================= */
+<section class="stats">
 
-        const navbar = document.getElementById("navbar");
+    <div class="container stats-grid">
 
-        window.addEventListener("scroll", () => {
+        <div class="stat">
+            <strong>6+</strong>
+            <span>Categorías de servicio</span>
+        </div>
 
-            if (window.scrollY > 20) {
-                navbar.classList.add("scrolled");
-            } else {
-                navbar.classList.remove("scrolled");
-            }
+        <div class="stat">
+            <strong>24/7</strong>
+            <span>Concepto de atención</span>
+        </div>
 
-        });
+        <div class="stat">
+            <strong>1</strong>
+            <span>Equipo integral</span>
+        </div>
 
+        <div class="stat">
+            <strong>100%</strong>
+            <span>Enfocados en solucionar</span>
+        </div>
 
+    </div>
 
-        /* =========================================================
-           MENÚ MÓVIL
-        ========================================================= */
+</section>
 
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
 
-        menuToggle.addEventListener("click", () => {
 
-            menuToggle.classList.toggle("active");
-            navLinks.classList.toggle("active");
-            document.body.classList.toggle("menu-open");
+<!-- =========================================================
+     SERVICIOS
+========================================================= -->
 
-        });
+<section class="section services" id="servicios">
 
+    <div class="container">
 
-        document.querySelectorAll(".nav-links a").forEach(link => {
+        <div class="section-header reveal">
 
-            link.addEventListener("click", () => {
+            <div class="section-tag">
+                Nuestros servicios
+            </div>
 
-                menuToggle.classList.remove("active");
-                navLinks.classList.remove("active");
-                document.body.classList.remove("menu-open");
+            <h2 class="section-title">
+                Solucionamos lo que tu hogar necesita
+            </h2>
 
-            });
+            <p class="section-description">
 
-        });
+                Un solo lugar para encontrar soluciones
+                técnicas para diferentes necesidades
+                de tu hogar.
 
+            </p>
 
+        </div>
 
-        /* =========================================================
-           ANIMACIONES AL APARECER
-        ========================================================= */
 
-        const revealElements =
-            document.querySelectorAll(".reveal");
+        <div class="services-grid">
 
-        const revealObserver =
-            new IntersectionObserver(
 
-                entries => {
+            <article class="service-card reveal">
 
-                    entries.forEach(entry => {
+                <div class="service-icon">🏠</div>
 
-                        if (entry.isIntersecting) {
+                <h3>Electrodomésticos</h3>
 
-                            entry.target.classList.add("visible");
+                <p>
+                    Diagnóstico y reparación de equipos
+                    esenciales para tu hogar.
+                </p>
 
-                            revealObserver.unobserve(entry.target);
+                <a href="#solicitar" class="service-link">
+                    Ver servicio →
+                </a>
 
-                        }
+            </article>
 
-                    });
 
-                },
+            <article class="service-card reveal">
 
-                {
-                    threshold: 0.12
-                }
+                <div class="service-icon">📱</div>
 
-            );
+                <h3>Tecnología</h3>
 
+                <p>
+                    Computadores, celulares,
+                    televisores y dispositivos electrónicos.
+                </p>
 
-        revealElements.forEach(element => {
+                <a href="#solicitar" class="service-link">
+                    Ver servicio →
+                </a>
 
-            revealObserver.observe(element);
+            </article>
 
-        });
 
+            <article class="service-card reveal">
 
+                <div class="service-icon">⚡</div>
 
-        /* =========================================================
-           FORMULARIO DE MAQUETA
-        ========================================================= */
+                <h3>Electricidad</h3>
 
-        const serviceForm =
-            document.getElementById("serviceForm");
+                <p>
+                    Instalaciones, revisiones y
+                    soluciones para sistemas eléctricos.
+                </p>
 
+                <a href="#solicitar" class="service-link">
+                    Ver servicio →
+                </a>
 
-        serviceForm.addEventListener("submit", function(event) {
+            </article>
 
-            event.preventDefault();
 
+            <article class="service-card reveal">
 
-            const button =
-                serviceForm.querySelector("button");
+                <div class="service-icon">💧</div>
 
+                <h3>Plomería</h3>
 
-            const originalText =
-                button.innerHTML;
+                <p>
+                    Soluciones para fugas,
+                    instalaciones y problemas de agua.
+                </p>
 
+                <a href="#solicitar" class="service-link">
+                    Ver servicio →
+                </a>
 
-            button.innerHTML =
-                "Solicitud registrada ✓";
+            </article>
 
 
-            button.style.background =
-                "#1677FF";
+            <article class="service-card reveal">
 
+                <div class="service-icon">🛠️</div>
 
-            button.disabled = true;
+                <h3>Instalaciones</h3>
 
+                <p>
+                    Instalación de equipos,
+                    dispositivos y elementos del hogar.
+                </p>
 
-            setTimeout(() => {
+                <a href="#solicitar" class="service-link">
+                    Ver servicio →
+                </a>
 
-                button.innerHTML =
-                    originalText;
+            </article>
 
-                button.style.background =
-                    "";
 
-                button.disabled =
-                    false;
+            <article class="service-card reveal">
 
-                serviceForm.reset();
+                <div class="service-icon">🔩</div>
 
-            }, 2500);
+                <h3>Mantenimiento</h3>
 
-        });
+                <p>
+                    Mantenimiento general para
+                    conservar tu hogar funcionando.
+                </p>
 
+                <a href="#solicitar" class="service-link">
+                    Ver servicio →
+                </a>
 
+            </article>
 
-        /* =========================================================
-           EFECTO PARALLAX SUAVE EN LA MASCOTA
-        ========================================================= */
+        </div>
 
-        const heroVisual =
-            document.querySelector(".hero-visual");
+    </div>
 
+</section>
 
-        if (heroVisual && window.innerWidth > 760) {
 
-            document.addEventListener("mousemove", event => {
 
-                const x =
-                    (event.clientX / window.innerWidth - .5) * 8;
+<!-- =========================================================
+     POR QUÉ ELEGIRNOS
+========================================================= -->
 
-                const y =
-                    (event.clientY / window.innerHeight - .5) * 8;
+<section class="section why">
 
+    <div class="container">
 
-                heroVisual.style.transform =
-                    `translate(${x}px, ${y}px)`;
+        <div class="section-header reveal">
 
-            });
+            <div class="section-tag">
+                Nuestra diferencia
+            </div>
+
+            <h2 class="section-title">
+                ¿Por qué Soluciona Ya?
+            </h2>
+
+            <p class="section-description">
+                Queremos que encontrar una solución
+                para tu hogar sea sencillo.
+            </p>
+
+        </div>
+
+
+        <div class="why-grid">
+
+            <article class="why-card reveal">
+
+                <div class="why-number">01</div>
+
+                <h3>Especialistas</h3>
+
+                <p>
+                    Técnicos preparados para diferentes
+                    tipos de problemas.
+                </p>
+
+            </article>
+
+
+            <article class="why-card reveal">
+
+                <div class="why-number">02</div>
+
+                <h3>Rapidez</h3>
+
+                <p>
+                    Respondemos de manera ágil cuando
+                    más nos necesitas.
+                </p>
+
+            </article>
+
+
+            <article class="why-card reveal">
+
+                <div class="why-number">03</div>
+
+                <h3>Confianza</h3>
+
+                <p>
+                    Trabajamos pensando en la seguridad
+                    y tranquilidad de tu hogar.
+                </p>
+
+            </article>
+
+
+            <article class="why-card reveal">
+
+                <div class="why-number">04</div>
+
+                <h3>Solución integral</h3>
+
+                <p>
+                    Diferentes necesidades,
+                    un solo lugar para solucionarlas.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     PROCESO
+========================================================= -->
+
+<section class="section process" id="proceso">
+
+    <div class="container process-container">
+
+        <div class="section-header reveal">
+
+            <div class="section-tag">
+                Así funciona
+            </div>
+
+            <h2 class="section-title">
+                De problema a solución
+            </h2>
+
+            <p class="section-description">
+                Un proceso sencillo para que no tengas
+                que complicarte buscando soluciones.
+            </p>
+
+        </div>
+
+
+        <div class="process-line"></div>
+
+
+        <div class="process-grid">
+
+
+            <div class="process-step reveal">
+
+                <div class="process-icon">
+                    💬
+                </div>
+
+                <span>01</span>
+
+                <h3>Cuéntanos el problema</h3>
+
+                <p>
+                    Explícanos qué está pasando
+                    en tu hogar.
+                </p>
+
+            </div>
+
+
+            <div class="process-step reveal">
+
+                <div class="process-icon">
+                    👨‍🔧
+                </div>
+
+                <span>02</span>
+
+                <h3>Asignamos especialista</h3>
+
+                <p>
+                    Identificamos el servicio
+                    que necesitas.
+                </p>
+
+            </div>
+
+
+            <div class="process-step reveal">
+
+                <div class="process-icon">
+                    🔍
+                </div>
+
+                <span>03</span>
+
+                <h3>Revisamos y solucionamos</h3>
+
+                <p>
+                    El técnico analiza el problema
+                    y plantea la solución.
+                </p>
+
+            </div>
+
+
+            <div class="process-step reveal">
+
+                <div class="process-icon">
+                    🏠
+                </div>
+
+                <span>04</span>
+
+                <h3>Tu hogar vuelve a funcionar</h3>
+
+                <p>
+                    El objetivo es simple:
+                    solucionar.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     TÉCNICOS
+========================================================= -->
+
+<section class="section technicians-section" id="tecnicos">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-tag">
+                Nuestro equipo
+            </div>
+
+            <h2 class="section-title">
+                Conoce a nuestros técnicos
+            </h2>
+
+            <p class="section-description">
+
+                Un equipo pensado para representar
+                diferentes áreas de solución.
+
+            </p>
+
+        </div>
+
+
+        <div class="technicians-grid">
+
+
+            <!-- MANUEL -->
+
+            <article class="tech-card reveal">
+
+                <div class="tech-photo">
+
+                    <div class="avatar-person">
+
+                        <div class="avatar-head">
+                            <div class="avatar-hair"></div>
+                        </div>
+
+                        <div class="avatar-body"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tech-info">
+
+                    <h3>Manuel Brito</h3>
+
+                    <span class="tech-specialty">
+                        Tecnología
+                    </span>
+
+                    <p>
+                        Especialista enfocado en dispositivos
+                        electrónicos y soluciones tecnológicas.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- DAIVER -->
+
+            <article class="tech-card reveal">
+
+                <div class="tech-photo">
+
+                    <div class="avatar-person">
+
+                        <div class="avatar-head">
+                            <div class="avatar-hair"></div>
+                        </div>
+
+                        <div class="avatar-body"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tech-info">
+
+                    <h3>Daiver Godoy</h3>
+
+                    <span class="tech-specialty">
+                        Electrodomésticos
+                    </span>
+
+                    <p>
+                        Orientado al diagnóstico y mantenimiento
+                        de equipos del hogar.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ROUSE -->
+
+            <article class="tech-card reveal">
+
+                <div class="tech-photo">
+
+                    <div class="avatar-person">
+
+                        <div class="avatar-head">
+                            <div class="avatar-hair"></div>
+                        </div>
+
+                        <div class="avatar-body"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tech-info">
+
+                    <h3>Rouse Rodríguez</h3>
+
+                    <span class="tech-specialty">
+                        Electricidad
+                    </span>
+
+                    <p>
+                        Enfocada en instalaciones y soluciones
+                        relacionadas con sistemas eléctricos.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- JHOSSUE -->
+
+            <article class="tech-card reveal">
+
+                <div class="tech-photo">
+
+                    <div class="avatar-person">
+
+                        <div class="avatar-head">
+                            <div class="avatar-hair"></div>
+                        </div>
+
+                        <div class="avatar-body"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tech-info">
+
+                    <h3>Jhossue Sanjuan</h3>
+
+                    <span class="tech-specialty">
+                        Mantenimiento
+                    </span>
+
+                    <p>
+                        Apoyo en mantenimiento general,
+                        instalaciones y soluciones para el hogar.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SOLICITAR SERVICIO
+========================================================= -->
+
+<section class="section request" id="solicitar">
+
+    <div class="container">
+
+        <div class="request-box reveal">
+
+
+            <div class="request-info">
+
+                <h2>
+                    Cuéntanos qué necesitas.
+                </h2>
+
+                <p>
+                    Esta es una maqueta del sistema
+                    de solicitud de servicio de Soluciona Ya.
+                </p>
+
+
+                <ul class="request-points">
+
+                    <li>
+                        <span class="check">✓</span>
+                        Describe tu problema
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Selecciona el servicio
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Recibe orientación
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Encuentra una solución
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="request-form">
+
+                <form id="serviceForm">
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Nombre completo
+                            </label>
+
+                            <input
+                                type="text"
+                                placeholder="Ej. Juan Pérez"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Teléfono
+                            </label>
+
+                            <input
+                                type="tel"
+                                placeholder="Ej. 300 000 0000"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Correo electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                placeholder="correo@ejemplo.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Tipo de servicio
+                            </label>
+
+                            <select required>
+
+                                <option value="">
+                                    Seleccionar
+                                </option>
+
+                                <option>
+                                    Electrodomésticos
+                                </option>
+
+                                <option>
+                                    Tecnología
+                                </option>
+
+                                <option>
+                                    Electricidad
+                                </option>
+
+                                <option>
+                                    Plomería
+                                </option>
+
+                                <option>
+                                    Instalación
+                                </option>
+
+                                <option>
+                                    Mantenimiento
+                                </option>
+
+                                <option>
+                                    Otro
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label>
+                                Descripción del problema
+                            </label>
+
+                            <textarea
+                                placeholder="Cuéntanos qué está pasando..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary form-submit">
+
+                        Solicitar servicio →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     TESTIMONIOS
+========================================================= -->
+
+<section class="section testimonials">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-tag">
+                Testimonios
+            </div>
+
+            <h2 class="section-title">
+                Lo que nuestros clientes dirían
+            </h2>
+
+            <p class="section-description">
+                Testimonios ficticios incluidos únicamente
+                como parte de esta maqueta.
+            </p>
+
+        </div>
+
+
+        <div class="testimonials-grid">
+
+
+            <article class="testimonial reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “Tenía un problema con un equipo de mi
+                    casa y la idea de encontrar todo en un
+                    solo lugar me parece excelente.”
+                </p>
+
+                <div class="testimonial-user">
+
+                    <div class="user-avatar">
+                        CR
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Carlos R.
+                        </strong>
+
+                        <span>
+                            Cliente de la maqueta
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="testimonial reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “La propuesta transmite confianza y
+                    sobre todo hace que buscar un técnico
+                    parezca mucho más sencillo.”
+                </p>
+
+                <div class="testimonial-user">
+
+                    <div class="user-avatar">
+                        LM
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Laura M.
+                        </strong>
+
+                        <span>
+                            Cliente de la maqueta
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="testimonial reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “Me gusta la idea de tener tecnología,
+                    mantenimiento, electricidad y otros
+                    servicios dentro de una misma empresa.”
+                </p>
+
+                <div class="testimonial-user">
+
+                    <div class="user-avatar">
+                        AP
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Andrés P.
+                        </strong>
+
+                        <span>
+                            Cliente de la maqueta
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-box reveal">
+
+            <div class="cta-content">
+
+                <h2>
+                    Tu problema tiene solución.
+                </h2>
+
+                <p>
+                    Cuéntanos qué está pasando y
+                    encontraremos la solución adecuada
+                    para tu hogar.
+                </p>
+
+            </div>
+
+
+            <a href="#solicitar" class="btn btn-primary">
+
+                Solicitar servicio →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer id="contacto">
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="logo">
+
+                    <div class="logo-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.3"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M3 10.5L12 3l9 7.5"></path>
+                            <path d="M5 9.5V21h14V9.5"></path>
+                            <path d="M13 7.5l-2 4h2l-2 4"></path>
+
+                        </svg>
+
+                    </div>
+
+                    Soluciona <span>Ya</span>
+
+                </a>
+
+
+                <p>
+                    Todo para tu hogar,
+                    en un solo lugar.
+                    Una propuesta de servicios técnicos
+                    integrales pensada para simplificar
+                    tus necesidades.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>Servicios</h4>
+
+                <ul>
+
+                    <li>
+                        <a href="#servicios">
+                            Electrodomésticos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#servicios">
+                            Tecnología
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#servicios">
+                            Electricidad
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#servicios">
+                            Plomería
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#servicios">
+                            Mantenimiento
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>Soluciona Ya</h4>
+
+                <ul>
+
+                    <li>
+                        <a href="#inicio">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tecnicos">
+                            Técnicos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#proceso">
+                            Cómo funciona
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#solicitar">
+                            Solicitar servicio
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>Contacto</h4>
+
+                <ul>
+
+                    <li>
+                        <span>Fonseca, La Guajira</span>
+                    </li>
+
+                    <li>
+                        <span>Horario: Lunes - Sábado</span>
+                    </li>
+
+                    <li>
+                        <span>8:00 AM - 6:00 PM</span>
+                    </li>
+
+                    <li>
+                        <span>contacto@solucionaya.co</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Soluciona Ya. Maqueta académica.
+            </p>
+
+
+            <div class="socials">
+
+                <a href="#" class="social">
+                    IG
+                </a>
+
+                <a href="#" class="social">
+                    FB
+                </a>
+
+                <a href="#" class="social">
+                    WA
+                </a>
+
+                <a href="#" class="social">
+                    TK
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    /* =========================================================
+       NAVBAR AL HACER SCROLL
+    ========================================================= */
+
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 20) {
+
+            navbar.classList.add("scrolled");
+
+        } else {
+
+            navbar.classList.remove("scrolled");
 
         }
 
+    });
 
 
-        /* =========================================================
-           CERRAR MENÚ SI SE HACE CLICK FUERA
-        ========================================================= */
 
-        document.addEventListener("click", event => {
+    /* =========================================================
+       MENÚ MÓVIL
+    ========================================================= */
 
-            const clickedInsideNav =
-                navLinks.contains(event.target);
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
-            const clickedMenu =
-                menuToggle.contains(event.target);
+    menuBtn.addEventListener("click", () => {
+
+        navLinks.classList.toggle("active");
+
+        if (navLinks.classList.contains("active")) {
+
+            menuBtn.textContent = "✕";
+
+        } else {
+
+            menuBtn.textContent = "☰";
+
+        }
+
+    });
 
 
-            if (
-                !clickedInsideNav &&
-                !clickedMenu &&
-                navLinks.classList.contains("active")
-            ) {
+    document.querySelectorAll(".nav-links a").forEach(link => {
 
-                navLinks.classList.remove("active");
-                menuToggle.classList.remove("active");
-                document.body.classList.remove("menu-open");
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("active");
+
+            menuBtn.textContent = "☰";
+
+        });
+
+    });
+
+
+
+    /* =========================================================
+       ANIMACIONES AL HACER SCROLL
+    ========================================================= */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+    const observer =
+        new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+
+
+    /* =========================================================
+       FORMULARIO - SOLO MAQUETA
+    ========================================================= */
+
+    const form =
+        document.getElementById("serviceForm");
+
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const button =
+            form.querySelector("button");
+
+
+        const originalText =
+            button.innerHTML;
+
+
+        button.innerHTML =
+            "✓ Solicitud preparada";
+
+
+        button.style.background =
+            "#1677FF";
+
+
+        setTimeout(() => {
+
+            button.innerHTML =
+                originalText;
+
+            button.style.background =
+                "";
+
+            form.reset();
+
+        }, 2500);
+
+    });
+
+
+
+    /* =========================================================
+       SCROLL SUAVE PARA TODOS LOS ENLACES INTERNOS
+    ========================================================= */
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+        anchor.addEventListener("click", function(event) {
+
+            const target =
+                document.querySelector(this.getAttribute("href"));
+
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
 
             }
 
         });
 
-    </script>
+    });
+
+</script>
+
 
 </body>
 </html>
